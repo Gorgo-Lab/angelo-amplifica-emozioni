@@ -35,7 +35,8 @@ e riverifica BOM e STL guardando il diff dell'import.
 4. I transistor (S9012/S9013 SOT-23): verifica che la piedinatura B-E-C coincida, perché tra produttori può cambiare.
 5. Aggiorna la colonna `Verificato il` (AAAA-MM-GG) per ogni riga che verifichi.
 6. Preferisci i componenti Basic, che non hanno feeder fee, a parità di specifiche.
-7. Nessun designatore duplicato. L'insieme dei designatori di BOM, CPL e schematico deve coincidere (34 designatori).
+7. Nessun designatore duplicato. I designatori della BOM devono coincidere con quelli della CPL (34), e i footprint pure.
+   Lo schematico V2.0 non corrisponde alla scheda V3.0 (vedi decisioni.md). Dopo ogni modifica esegui `python3 scripts/check.py`.
 8. Prima di decisioni non reversibili o architetturali, chiedi all'utente.
 
 ## Convenzioni dei commit
@@ -50,8 +51,9 @@ Rischio: quantità 4 o errore di matching. Corretto in "J1,J2".
 Se un'alternativa ha funzionato in un ordine, citalo (`orders/AAAA-MM-GG.md`) nel commit che la promuove a primaria.
 
 ## Backlog iniziale
-- [ ] Importare in `upstream/` dal sito o dal Drive ufficiale: Gerber, CPL, STL della scatola, manuale. Verificare se esiste uno schematico V3.0.
-- [ ] `scripts/check.py`: duplicati, designatori BOM = CPL = schematico, colonne obbligatorie, codici nel formato `C\d+`.
+- [x] Importare in `upstream/` dal Drive ufficiale (tag `upstream-v3.0`). Lo schematico V3.0 non c'è nel Drive.
+- [x] `scripts/check.py`: duplicati, designatori e footprint BOM = CPL, colonne obbligatorie, codici `C\d+`, date.
+- [ ] `check.py --strict` per la release: gli avvisi (codici non verificati) diventano errori.
 - [ ] `scripts/build.py`: `local/bom/bom.csv` → `dist/` (CSV con le colonne JLCPCB, più un .xlsx con le istruzioni per l'utente).
 - [ ] Verificare C73142 (C1, 330nF) e C2907329 (R1, 470Ω).
 - [ ] Verificare C2963046 (100µF), C466628 (S9012) e C115423 (100Ω).
