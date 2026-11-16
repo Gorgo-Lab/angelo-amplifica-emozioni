@@ -55,8 +55,8 @@ Se un'alternativa ha funzionato in un ordine, citalo (`orders/AAAA-MM-GG.md`) ne
 - [x] `scripts/check.py`: duplicati, designatori e footprint BOM = CPL, colonne obbligatorie, codici `C\d+`, date.
 - [ ] `check.py --strict` per la release: gli avvisi (codici non verificati) diventano errori.
 - [ ] `scripts/build.py`: `local/bom/bom.csv` → `dist/` (CSV con le colonne JLCPCB, più un .xlsx con le istruzioni per l'utente).
-- [ ] Verificare C73142 (C1, 330nF) e C2907329 (R1, 470Ω).
-- [ ] Verificare C2963046 (100µF), C466628 (S9012) e C115423 (100Ω).
+- [x] Verificare C73142 (C1, 330nF) e C2907329 (R1, 470Ω).
+- [x] Verificare C2963046 (100µF), C466628 (S9012), C2688220 (S9013) e C115423 (100Ω).
 - [ ] Valutare con l'utente la sostituzione dei passivi Extended con i Basic equivalenti (vedi decisioni.md).
 - [ ] `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore.
 - [ ] `docs/come-ordinare.md`: guida con screenshot per utenti non tecnici.
