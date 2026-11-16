@@ -10,6 +10,7 @@ Noi scarichiamo le versioni ufficiali e aggiungiamo ciò che serve per costruirl
 - `local/stl/` — la scatola con il tag Gorgo Lab (derivata dall'originale)
 - `orders/` — cosa abbiamo ordinato, cosa abbiamo sostituito, com'è andata
 - `docs/decisioni.md` — perché abbiamo fatto certe scelte
+- `TODO.md` — cose ancora da fare o da esplorare
 
 **Voglio solo ordinare la scheda:** scarica l'ultima Release e segui `docs/come-ordinare.md`.
 

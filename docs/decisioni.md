@@ -25,10 +25,6 @@ Ripiego per R7 se è esaurito: escluderlo dall'assemblaggio e montare a mano un 
 (C1 indica 2.2µF invece di 330n, R1 47Ω invece di 470, C2 22nF, R3 6.8kΩ, C7 100nF).
 Per questo si usano solo codici LCSC verificati sulla pagina del componente.
 
-## Ottimizzazione costi (non ancora applicata, decide l'utente)
-Diversi passivi sono Extended anche se esiste un Basic equivalente (ogni codice Extended costa una feeder fee):
-R3 e R4/R9/R10 → tutte C17414; 100nF → C49678; 10nF → C1710; 100Ω → C17408; 470Ω → C17710.
-
 ## Organizzazione del repo
 - **Adozione, non fork:** facciamo packaging, come nelle distribuzioni software. Le novità del progetto arrivano solo dal sito ufficiale.
   Scartato il fork perché non vogliamo proporre modifiche al progetto.

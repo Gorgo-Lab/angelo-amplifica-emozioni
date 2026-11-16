@@ -50,14 +50,6 @@ Rischio: quantità 4 o errore di matching. Corretto in "J1,J2".
 ```
 Se un'alternativa ha funzionato in un ordine, citalo (`orders/AAAA-MM-GG.md`) nel commit che la promuove a primaria.
 
-## Backlog iniziale
-- [x] Importare in `upstream/` dal Drive ufficiale (tag `upstream-v3.0`). Lo schematico V3.0 non c'è nel Drive.
-- [x] `scripts/check.py`: duplicati, designatori e footprint BOM = CPL, colonne obbligatorie, codici `C\d+`, date.
-- [ ] `check.py --strict` per la release: gli avvisi (codici non verificati) diventano errori.
-- [ ] `scripts/build.py`: `local/bom/bom.csv` → `dist/` (CSV con le colonne JLCPCB, più un .xlsx con le istruzioni per l'utente).
-- [x] Verificare C73142 (C1, 330nF) e C2907329 (R1, 470Ω).
-- [x] Verificare C2963046 (100µF), C466628 (S9012), C2688220 (S9013) e C115423 (100Ω).
-- [ ] Valutare con l'utente la sostituzione dei passivi Extended con i Basic equivalenti (vedi decisioni.md).
-- [ ] `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore.
-- [ ] `docs/come-ordinare.md`: guida con screenshot per utenti non tecnici.
-- [ ] Prima release `v3.0-lab.1`.
+## Cose da fare
+Stanno in `TODO.md`: appunti informali, si cancella una voce quando è risolta.
+Se una voce porta a una decisione, il motivo va in `docs/decisioni.md`.
