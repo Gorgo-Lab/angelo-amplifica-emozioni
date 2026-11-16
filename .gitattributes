@@ -1,0 +1,3 @@
+# upstream/ deve restare byte per byte identico ai file ufficiali:
+# niente conversioni di fine riga (l'export BOM EasyEDA è UTF-16LE).
+upstream/** -text
