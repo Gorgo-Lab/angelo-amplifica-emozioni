@@ -1,0 +1,24 @@
+Comment,Designator,Footprint,JLCPCB Part #,Alt1,Alt2,Regola sostituzione,Verifica,Verificato il
+470,R1,R0805,C2907329,C17710,C2889528,Qualsiasi 470Ω 0805 ±1% o ±5%,DA CONTROLLARE: valore del codice non confermato; il MPN EasyEDA indicava 47Ω,2026-11-16
+2.2K,R2,R0805,C17520,,,Qualsiasi 2.2kΩ 0805,Basic,2026-11-16
+10K,R3,R0805,C17414,C115295,C2889526,Qualsiasi 10kΩ 0805,Verificato 10kΩ ±1% (Basic),2026-11-16
+10K,"R4,R9,R10",R0805,C115295,C17414,C2889526,Qualsiasi 10kΩ 0805. R9/R10 fanno il partitore di massa: tenerle uguali tra loro,Verificato 10kΩ ±5%,2026-11-16
+50K,R5,R0805,C316211,,,Qualsiasi 50kΩ 0805 (anche ±1%),Verificato 50kΩ ±0.1%,2026-11-16
+100,R6,R0805,C115423,C17408,C914030,Qualsiasi 100Ω 0805,Non verificato da me,2026-11-16
+50K,R7,5PIN RV097NS,C18213428,,,"Potenziometro 50K CON interruttore, 5 pin. Se esaurito: escludere dall'assemblaggio e montare a mano un RV097NS 50K","Verificato su datasheet (switch rotativo, 5 pin)",2026-11-16
+1k,R8,R0805,C17513,,,Qualsiasi 1kΩ 0805,Basic,2026-11-16
+330n,C1,C0805,C73142,C1740,C336622,Qualsiasi 330nF 0805 X7R ≥16V,DA CONTROLLARE: valore del codice non confermato; il MPN EasyEDA indicava 2.2µF,2026-11-16
+10n,C2,C0805,C52278,C1710,C2306815,Qualsiasi 10nF 0805 X7R ≥16V,Verificato 10nF 50V X7R,2026-11-16
+22uF,"C3,C10",CAP-SMD_BD4.0-L4.3-W4.3-LS5.3-FD,C87865,C3356,C72502,"Elettrolitico 22µF ≥10V, diametro 4 mm. POLARIZZATO",Verificato 22µF 10V D4×5.4,2026-11-16
+0.1u,"C4,C6,C11,C13",C0805,C83055,C49678,C360619,Qualsiasi 100nF 0805 X7R ≥16V,Verificato 100nF 50V X7R,2026-11-16
+100uF,"C5,C14,C15",CAP-SMD_BD6.3-L6.6-W6.6-FD,C2963046,C72474,C99838,"Elettrolitico 100µF ≥10V, diametro 6.3 mm. POLARIZZATO",Non verificato da me,2026-11-16
+4.7n,C7,C0805,C77063,C541577,,"Solo C0G/NP0, 4.7nF, 0805, ±5% o migliore, ≥16V",Verificato 4.7nF 50V C0G ±5%,2026-11-16
+10uF,"C8,C12",CAP-SMD_BD4.0-L4.3-W4.3-LS5.1-FD,C970654,C2442913,C2163477,"Elettrolitico 10µF ≥10V, diametro 4 mm. POLARIZZATO",Verificato 10µF 16V D4×5.4,2026-11-16
+220u,C9,CAP-SMD_BD6.3-L6.6-W6.6-FD,C2992604,,,"Elettrolitico 220µF ≥10V, diametro 6.3 mm, altezza ≤5.4 mm. POLARIZZATO",Verificato 220µF 10V D6.3×5.4,2026-11-16
+S9013,Q1,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,C2688220,C107404,C2762209,NPN S9013 SOT-23. Controllare che la piedinatura (B-E-C) sia la stessa del datasheet originale,Verificato S9013 NPN SOT-23,2026-11-16
+S9012,Q2,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,C466628,C111633,C20069129,PNP S9012 SOT-23. Controllare che la piedinatura (B-E-C) sia la stessa del datasheet originale,Non verificato da me,2026-11-16
+TL072,U1,SOIC-8_150MIL,C6961,,,TL072 in SOIC-8 (TL072C o TL072I),Basic,2026-11-16
+LM386,U2,SOIC-8_150MIL,C23573,,,LM386M-1 / LM386MX-1 in SOIC-8,Verificato LM386MX-1/NOPB,2026-11-16
+LED ON,DL1,LED-TH_BD3.0-P2.54-FD,C568936,,,"LED 3 mm through-hole, qualsiasi colore",Verificato LED rosso 3 mm,2026-11-16
+MIC INT / Battery,"J1,J2",CONN-TH_2P-P2.50_XKB_X8821WV-02-N0SN,C2884141,,,Connettore 2 pin passo 2.5 mm XKB X8821WV-02,"Verificato. Designatori corretti: nella BOM JLCPCB erano duplicati (J2,J1,J2,J1)",2026-11-16
+PJ-3655-SMT,"SK1,SK2",AUDIO-SMD_PJ-3655-SMT,C397344,,,Nessun sostituto: un jack diverso ha un footprint diverso,Verificato jack 3.5 mm SMD,2026-11-16
