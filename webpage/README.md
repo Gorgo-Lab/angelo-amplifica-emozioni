@@ -5,8 +5,14 @@ Questo file non viene pubblicato.
 
 - `index.html` — la checklist passo passo
 - `aiuto.html` — se qualcosa va storto: alternative ai componenti esauriti, anteprima, contatti
-- `app.js`, `style.css` — checklist salvata nel browser, ricerca delle alternative, stile provvisorio
+- `app.js` — checklist salvata nel browser, ricerca delle alternative, riquadri per gli screenshot mancanti
+- `style.css` — un sottoinsieme dello stile di www.gorgolab.it: colori, caratteri, bordi e ombre. Non è una copia del suo foglio di stile
+- `fonts/` — Poppins 800, Space Grotesk e JetBrains Mono (solo latino), presi dai pacchetti @fontsource del sito ufficiale. Licenza OFL nei file `OFL-*.txt`
+- `brand/` — logo e favicon del Gorgo Lab, presi da `public/` del sito ufficiale. **Non sono coperti dalla CC BY-SA del repository**:
+  sono segni distintivi dell'associazione (vedi `LICENSES.md` del sito ufficiale) e chi riusa questi file deve toglierli
 - `img/` — screenshot
+
+Se cambia lo stile del sito ufficiale, si aggiornano a mano le variabili in cima a `style.css`: non c'è nessun collegamento automatico.
 
 I segnaposto `{{...}}` (versione, file da scaricare, alternative) li sostituisce `scripts/site.py`.
 Aperti direttamente, i file HTML mostrano i segnaposto.

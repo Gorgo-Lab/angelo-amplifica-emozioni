@@ -1,74 +1,174 @@
-/* stile provvisorio: solo leggibilità. quello definitivo si fa alla fine. */
+/* stile della guida all'ordine: un sottoinsieme del sito www.gorgolab.it (src/styles/global.css).
+   solo i colori, i caratteri e le regole di marca: due colori piatti (blu e arancio), sfondo carta,
+   inchiostro al posto del nero, bordi netti da 2px, ombre offset dure, angoli piccoli, niente gradienti. */
+
+/* caratteri serviti dal sito (niente Google Fonts), sottoinsieme latino. licenza OFL in fonts/.
+   optional: se non arrivano subito si resta sul ripiego, senza che la pagina si sposti. */
+@font-face { font-family: "Poppins"; font-weight: 800; font-display: optional; src: url(fonts/poppins-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: optional; src: url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: optional; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); }
+
 :root {
-  --testo: #1f2328;
-  --tenue: #59636e;
-  --bordo: #d1d9e0;
-  --accento: #0b6e4f;
-  --sfondo-fatto: #eef7f2;
+  --blu: #0071bc;
+  --blu-chiaro: #e6f1fa;
+  --arancio: #f15a24;
+  --arancio-hover: #f57344;
+  --arancio-testo: #c8421a; /* il 600 sul fondo carta non arriva a 4.5:1 */
+  --arancio-tenue: #fcb393;
+  --inchiostro: #0e1620;
+  --inchiostro-2: #2a3340;
+  --inchiostro-3: #4a5564;
+  --linea: #d5dae0;
+  --carta: #f7f4ee;
+  --carta-2: #efece4;
+  --bianco: #fff;
+
+  --display: "Poppins", sans-serif;
+  --sans: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --bordo: 2px solid var(--inchiostro);
+  --ombra: 2px 2px 0 0 var(--inchiostro);
+  --ombra-lg: 4px 4px 0 0 var(--inchiostro);
+  --raggio: 4px;
+  --veloce: 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * { box-sizing: border-box; }
 
 body {
-  margin: 0 auto;
-  max-width: 42rem;
-  padding: 1.5rem 1rem 3rem;
-  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--testo);
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font: 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-h1 { line-height: 1.2; margin-bottom: .25rem; }
-h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
-a { color: var(--accento); }
-img { max-width: 100%; height: auto; border: 1px solid var(--bordo); border-radius: 6px; }
-code, .codice { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.colonna { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
 
-.sottotitolo, .riferimenti, footer { color: var(--tenue); }
-.rassicurazioni li { margin-bottom: .25rem; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 {
+  font: 800 clamp(2rem, 5vw + 1rem, 3rem)/0.95 var(--display);
+  text-transform: uppercase; letter-spacing: -0.02em;
+  margin: 2rem 0 .75rem;
+}
+h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
 
+a { color: var(--arancio-testo); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: #9b3210; }
+:focus-visible { outline: 3px solid var(--arancio); outline-offset: 2px; }
+
+img { display: block; max-width: 100%; height: auto; margin: 1rem 0; border: var(--bordo); border-radius: var(--raggio); box-shadow: var(--ombra); }
+code, .codice { font-family: var(--mono); font-size: .9em; }
+code { background: var(--carta-2); padding: 1px 5px; border: 1px solid var(--linea); border-radius: 2px; }
+
+/* --- intestazione: il marchio come sul sito ufficiale --- */
+.barra { background: var(--carta); border-bottom: var(--bordo); }
+.barra .colonna { display: flex; align-items: center; min-height: 56px; }
+.marchio {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--inchiostro); text-decoration: none;
+  font: 800 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: -0.02em;
+}
+.marchio img { margin: 0; width: 32px; height: 32px; border-width: 1px; box-shadow: none; }
+.marchio:hover { color: var(--arancio-testo); }
+
+.occhiello {
+  margin: 2rem 0 0; font-size: .875rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--arancio-testo);
+}
+.sottotitolo { font-size: 1.125rem; color: var(--inchiostro-2); margin-top: 0; }
+.riferimenti { color: var(--inchiostro-3); font-size: .95rem; }
+.rassicurazioni { padding-left: 1.3em; }
+.rassicurazioni li + li { margin-top: .3em; }
+.rassicurazioni li::marker { color: var(--arancio); }
+
+/* --- avanzamento, sempre visibile --- */
 .progresso {
   position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; gap: .75rem;
-  padding: .5rem 0; background: #fff;
+  margin: 1.5rem -1rem; padding: .6rem 1rem;
+  background: var(--carta); border-bottom: var(--bordo);
+  font-family: var(--mono); font-size: .8rem; font-weight: 700; text-transform: uppercase;
 }
-.progresso progress { flex: 1; height: .75rem; accent-color: var(--accento); }
+.progresso progress { flex: 1; height: .8rem; accent-color: var(--arancio); }
 
-.passi { padding-left: 1.5rem; }
+/* --- i passi: schede con bordo netto e ombra dura --- */
+.passi { padding-left: 2rem; }
+.passi > li::marker { font: 800 1.25rem var(--display); color: var(--arancio); }
 .passo {
-  margin: 0 0 1.25rem; padding: 1rem;
-  border: 1px solid var(--bordo); border-radius: 8px;
+  margin: 0 0 1.5rem; padding: 1.25rem;
+  background: var(--bianco); border: var(--bordo); border-radius: var(--raggio); box-shadow: var(--ombra-lg);
 }
-.passo.fatto { background: var(--sfondo-fatto); border-color: var(--accento); }
-.passo::marker { font-weight: bold; }
+.passo, main > section[id] { scroll-margin-top: 4rem; }
+.passo.fatto { background: var(--blu-chiaro); box-shadow: var(--ombra); }
+.passo.fatto h2::after { content: " ✓"; color: var(--blu); }
 
 .spunta {
   display: flex; align-items: center; gap: .6rem;
-  margin-top: 1rem; font-weight: 600; cursor: pointer;
+  margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--linea);
+  font-weight: 700; cursor: pointer;
 }
-.spunta input { width: 1.5rem; height: 1.5rem; accent-color: var(--accento); }
+.spunta input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--blu); }
 
-.scarica {
-  display: inline-block; margin: 0 .5rem .5rem 0; padding: .6rem 1rem;
-  background: var(--accento); color: #fff; border-radius: 6px;
-  text-decoration: none; font-weight: 600;
+/* --- bottoni: bordo netto, ombra che collassa alla pressione --- */
+.scarica, .azzera button {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin: 0 .5rem .5rem 0; padding: .75rem 1rem;
+  font: 700 .95rem/1 var(--sans); color: var(--inchiostro); text-decoration: none;
+  border: var(--bordo); border-radius: var(--raggio); cursor: pointer;
+  transition: background var(--veloce), transform var(--veloce), box-shadow var(--veloce);
 }
+.scarica { background: var(--arancio); box-shadow: var(--ombra); }
+.scarica::before { content: "↓"; }
+.scarica:hover { background: var(--arancio-hover); color: var(--inchiostro); }
+.azzera { text-align: center; margin: 2rem 0; }
+.azzera button { background: transparent; }
+.azzera button:hover { background: var(--carta-2); }
+:is(.scarica, .azzera button):active { transform: translate(2px, 2px); box-shadow: none; }
 
-.campi { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; }
-.campi th, .campi td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--bordo); vertical-align: top; }
+/* --- tabelle dei campi da scegliere --- */
+.campi { width: 100%; border-collapse: collapse; margin: .75rem 0 1rem; font-size: .95rem; }
+.campi :is(th, td) { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--linea); }
+.campi th {
+  font: 700 .75rem var(--mono); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--inchiostro-3); border-bottom: var(--bordo);
+}
+.campi td:first-child { font-family: var(--mono); font-size: .875rem; width: 40%; }
 
 .screenshot-mancante {
-  margin: .75rem 0; padding: 2rem 1rem; text-align: center;
-  color: var(--tenue); font-size: .9rem;
-  border: 2px dashed var(--bordo); border-radius: 6px;
+  margin: 1rem 0; padding: 2rem 1rem; text-align: center;
+  font: .8rem var(--mono); color: var(--inchiostro-3);
+  border: 2px dashed var(--linea); border-radius: var(--raggio);
 }
 
-#cerca { width: 100%; padding: .6rem .75rem; font-size: 1.125rem; border: 1px solid var(--bordo); border-radius: 6px; }
-.alternativa { padding: .75rem 1rem; margin: .75rem 0; border: 1px solid var(--accento); border-radius: 8px; }
-.alternativa h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
-.alternativa .codice { font-size: 1.15rem; font-weight: 600; }
-.nessuno { color: var(--tenue); }
+/* --- pagina di aiuto --- */
+main > section[id] { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 4px solid var(--inchiostro); }
+main > section[id] h2 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; letter-spacing: -0.02em; }
 
-.azzera { text-align: center; }
-.azzera button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+#cerca {
+  width: 100%; padding: .75rem 1rem;
+  font: 600 1.25rem var(--mono); text-transform: uppercase;
+  background: var(--bianco); border: var(--bordo); border-radius: var(--raggio); box-shadow: var(--ombra);
+}
+.alternativa {
+  margin: 1rem 0; padding: 1rem 1.25rem;
+  background: var(--bianco); border: var(--bordo); border-left: 6px solid var(--arancio);
+  border-radius: var(--raggio); box-shadow: var(--ombra);
+}
+.alternativa h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.alternativa ol { padding-left: 2.25rem; }
+.alternativa .codice { font-size: 1.25rem; font-weight: 700; }
+.nessuno { color: var(--inchiostro-3); }
 
-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--bordo); font-size: .9rem; }
+/* --- telefoni: meno rientri, così le schede restano larghe --- */
+@media (max-width: 480px) {
+  .passi { padding-left: 1.6rem; }
+  .passo { padding: 1rem; }
+}
+
+/* --- piè di pagina su fondo inchiostro, come sul sito ufficiale --- */
+footer { margin-top: 4rem; padding: 2rem 0 3rem; background: var(--inchiostro); color: var(--carta); font-size: .9rem; }
+footer a { color: var(--arancio-tenue); }
+footer a:hover { color: var(--bianco); }
+footer .marchio { color: var(--carta); margin-bottom: 1rem; }

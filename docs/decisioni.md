@@ -67,4 +67,8 @@ Per questo si usano solo codici LCSC verificati sulla pagina del componente.
   `scripts/site.py` costruisce il sito con i file della cartella di lavoro. La versione mostrata è il tag `v*-lab.*` se il commit ne ha uno, altrimenti data e commit.
   Le alternative sono inserite nella pagina come JSON, così funziona anche senza server.
   Gli screenshot mancanti diventano un riquadro con il nome del file atteso: per aggiungerli basta salvare il file in `webpage/img/`.
+  **L'aspetto viene da www.gorgolab.it, ma solo in parte:** colori, caratteri, bordi netti e ombre dure, ricopiati a mano in `style.css` con i file dei caratteri e il logo.
+  Scartati sia il collegamento al CSS del sito ufficiale sia la copia del suo foglio di stile: legherebbero la guida ai cambiamenti di un altro sito
+  e porterebbero molte regole che qui non servono. I caratteri sono serviti dal sito, come fa www.gorgolab.it, perché con Google Fonts l'IP di ogni visitatore
+  andrebbe a Google. Il logo è un marchio dell'associazione e non rientra nella CC BY-SA del repository: è scritto in `webpage/README.md`.
 - **La scatola con il tag è un'opera derivata:** va distribuita in CC BY-SA 4.0 con attribuzione all'autore.

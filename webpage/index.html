@@ -4,15 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ordina la tua scheda ANGELO — Gorgo Lab</title>
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0071bc">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<div class="barra">
+  <div class="colonna">
+    <a class="marchio" href="https://www.gorgolab.it/"><img src="brand/logo.png" alt="" width="32" height="32">Gorgo Lab</a>
+  </div>
+</div>
+<header class="colonna">
+  <p class="occhiello">ANGELO · amplificatore open source</p>
   <h1>Ordina la tua scheda ANGELO</h1>
   <p class="sottotitolo">Una guida passo passo per ordinare su JLCPCB la scheda già montata.</p>
 </header>
 
-<main>
+<main class="colonna">
   <section class="intro">
     <p>Ti accompagniamo passo per passo. Non serve essere esperti di elettronica: i file da caricare
       li abbiamo preparati noi, e a ogni passo ti diciamo cosa scegliere e cosa lasciare com'è.</p>
@@ -146,12 +157,15 @@
 </main>
 
 <footer>
+<div class="colonna">
+  <a class="marchio" href="https://www.gorgolab.it/"><img src="brand/logo.png" alt="" width="32" height="32">Gorgo Lab</a>
   <p>File per l'ordine: versione <strong>{{VERSIONE}}</strong> del {{DATA}}.</p>
   <p><strong>ANGELO</strong> è un progetto di Luciano Fumagalli, open source hardware certificato OSHWA (UID IT000017),
     rilasciato con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.
     I file originali sono sul <a href="https://angelo-amplifica-emozioni.jimdosite.com/">sito ufficiale</a>.
     I file BOM e CPL sono stati adattati dal <a href="https://gorgolab.it/">Gorgo Lab</a> e sono distribuiti con la stessa licenza.</p>
   <p>ANGELO non è un dispositivo medico. Non siamo affiliati a JLCPCB: i marchi citati appartengono ai rispettivi proprietari.</p>
+</div>
 </footer>
 
 <script src="app.js"></script>

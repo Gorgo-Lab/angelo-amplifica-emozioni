@@ -4,16 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Se qualcosa va storto — ANGELO, Gorgo Lab</title>
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0071bc">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <p><a href="index.html">← Torna alla guida</a></p>
+<div class="barra">
+  <div class="colonna">
+    <a class="marchio" href="https://www.gorgolab.it/"><img src="brand/logo.png" alt="" width="32" height="32">Gorgo Lab</a>
+  </div>
+</div>
+<header class="colonna">
+  <p class="occhiello"><a href="index.html">← Torna alla guida</a></p>
   <h1>Se qualcosa va storto</h1>
   <p class="sottotitolo">Niente panico: sono intoppi che capitano a tutti. Qui trovi cosa fare.</p>
 </header>
 
-<main>
+<main class="colonna">
   <section id="esaurito">
     <h2>Un componente è esaurito</h2>
     <p>JLCPCB ha un magazzino che cambia ogni giorno, quindi capita che un componente manchi.
@@ -47,12 +57,15 @@
 </main>
 
 <footer>
+<div class="colonna">
+  <a class="marchio" href="https://www.gorgolab.it/"><img src="brand/logo.png" alt="" width="32" height="32">Gorgo Lab</a>
   <p>File per l'ordine: versione <strong>{{VERSIONE}}</strong> del {{DATA}}.</p>
   <p><strong>ANGELO</strong> è un progetto di Luciano Fumagalli, open source hardware certificato OSHWA (UID IT000017),
     rilasciato con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.
     I file originali sono sul <a href="https://angelo-amplifica-emozioni.jimdosite.com/">sito ufficiale</a>.
     I file BOM e CPL sono stati adattati dal <a href="https://gorgolab.it/">Gorgo Lab</a> e sono distribuiti con la stessa licenza.</p>
   <p>ANGELO non è un dispositivo medico. Non siamo affiliati a JLCPCB: i marchi citati appartengono ai rispettivi proprietari.</p>
+</div>
 </footer>
 
 <script id="alternative" type="application/json">{{ALTERNATIVE_JSON}}</script>
