@@ -43,7 +43,15 @@ Per questo si usano solo codici LCSC verificati sulla pagina del componente.
   al prossimo aggiornamento dell'autore non si saprebbe più cosa è suo e cosa è nostro. In `upstream/` c'è tutto il materiale ufficiale, così ogni release è riproducibile.
 - **La BOM di riferimento è in CSV** perché è testo e se ne vedono le differenze in git. Scartati: xlsx (binario), YAML/JSON (JLCPCB non li accetta),
   Google Sheets (lo storico non collega la modifica al motivo).
-- **Gli utenti ricevono un .xlsx generato**, distribuito con una Release, e non toccano mai il CSV: Excel in italiano usa `;` e rovina Ω e µ.
+- **Gli utenti caricano `local/bom/bom-jlcpcb.csv`**, generato da `build.py` con le sole quattro colonne JLCPCB. Non lo aprono: lo caricano e basta.
+  Scartato un .xlsx generato: serviva solo a chi apre il file (Excel in italiano usa `;` e rovina Ω e µ), JLCPCB accetta il CSV
+  e senza xlsx gli script restano solo libreria standard (niente `openpyxl`).
+- **Le alternative restano nelle colonne `Alt1`, `Alt2`… di `bom.csv`** e il sito le propone a chi trova un componente esaurito:
+  si cercano per designatore o per codice esaurito, e l'utente sostituisce il codice nella schermata di abbinamento di JLCPCB senza ricaricare la BOM.
+  È un aiuto artigianale, non un catalogo certificato: proponiamo le alternative che conosciamo anche se non sono ancora state provate in un ordine,
+  e se non vanno bene l'utente ci scrive e ne cerchiamo un'altra. Quando un'alternativa funziona in un ordine, va citata nel commit che la promuove.
+  Scartate più BOM già pronte (una "Alt1", una "Alt2"…): cambierebbero anche le righe disponibili, possono aggiungere codici Extended,
+  e non coprono due componenti esauriti insieme. Scartato un file separato per le alternative con una verifica per ogni codice: troppo formale per lo scopo.
 - **Niente datasheet nel repo:** si scaricano dalla pagina JLCPCB/LCSC del codice.
 - **JLCPCB non permette di condividere un ordine tra account.** Valutati Seeed Fusion (link monouso valido 7 giorni) e PCBWay Shared Projects.
 - **La guida all'ordine è un sito statico in `webpage/`**, servito da GitHub Pages su angelo.gorgolab.it. Sostituisce l'idea di `docs/come-ordinare.md`:

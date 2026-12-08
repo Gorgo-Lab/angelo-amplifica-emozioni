@@ -21,6 +21,7 @@ DEFAULT_BOM = ROOT / "local" / "bom" / "bom.csv"
 CPL_DIR = ROOT / "upstream" / "cpl"
 CORRECTIONS = ROOT / "local" / "cpl" / "correzioni.csv"
 GENERATED_CPL = ROOT / "local" / "cpl" / "cpl.csv"
+GENERATED_BOM = ROOT / "local" / "bom" / "bom-jlcpcb.csv"
 CORRECTION_COLUMNS = ["Designator", "JLCPCB Part #", "Rotazione upstream", "Rotazione corretta", "Motivo", "Verificato il"]
 
 REQUIRED_COLUMNS = ["Comment", "Designator", "Footprint", "JLCPCB Part #"]
@@ -249,12 +250,29 @@ def generate_cpl(cpl_path):
     return b"\xff\xfe" + out.getvalue().encode("utf-16-le"), applied
 
 
-def check_generated_cpl(cpl_path, report):
-    name = GENERATED_CPL.relative_to(ROOT)
-    if not GENERATED_CPL.exists():
-        report.error(f"{name} mancante: esegui python3 scripts/build.py")
-    elif GENERATED_CPL.read_bytes() != generate_cpl(cpl_path)[0]:
-        report.error(f"{name} non aggiornata rispetto a upstream e correzioni.csv: esegui python3 scripts/build.py")
+def generate_bom():
+    """BOM da caricare su JLCPCB: solo le quattro colonne richieste, UTF-8 senza BOM, separatore virgola.
+    le altre colonne di bom.csv (alternative, regole, verifiche) servono a noi e al sito, non a JLCPCB."""
+    _, rows = read_table(DEFAULT_BOM)
+    out = io.StringIO(newline="")
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(REQUIRED_COLUMNS)
+    for row in rows:
+        writer.writerow([row[c].strip() for c in REQUIRED_COLUMNS])
+    return out.getvalue().encode("utf-8")
+
+
+def check_generated_files(cpl_path, report):
+    """i file generati in local/ devono corrispondere alle loro fonti."""
+    for path, content, sources in (
+        (GENERATED_CPL, generate_cpl(cpl_path)[0], "upstream e correzioni.csv"),
+        (GENERATED_BOM, generate_bom(), "bom.csv"),
+    ):
+        name = path.relative_to(ROOT)
+        if not path.exists():
+            report.error(f"{name} mancante: esegui python3 scripts/build.py")
+        elif path.read_bytes() != content:
+            report.error(f"{name} non aggiornata rispetto a {sources}: esegui python3 scripts/build.py")
 
 
 def main(argv, check_generated=True):
@@ -274,7 +292,7 @@ def main(argv, check_generated=True):
             codes = result
     n_corrections = check_corrections(cpl, codes, report)
     if check_generated and cpl_path and not report.errors:
-        check_generated_cpl(cpl_path, report)
+        check_generated_files(cpl_path, report)
 
     for w in report.warnings:
         print(f"AVVISO  {w}")

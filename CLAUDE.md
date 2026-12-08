@@ -16,6 +16,8 @@ Prima di qualsiasi modifica leggi `docs/decisioni.md` (contesto e decisioni già
 - `local/` — solo nostre aggiunte. Ogni file derivato deve dichiarare su quale versione upstream si basa.
   - `local/bom/bom.csv` è la fonte di verità per gli acquisti. UTF-8, separatore virgola.
     Le prime quattro colonne sono quelle richieste da JLCPCB: Comment, Designator, Footprint, JLCPCB Part #.
+    Le colonne `Alt1`, `Alt2`… sono le alternative che il sito propone a chi trova un componente esaurito.
+  - `local/bom/bom-jlcpcb.csv` è la BOM da caricare (solo le quattro colonne JLCPCB): è GENERATA da `python3 scripts/build.py`, come `cpl.csv`.
   - `local/cpl/correzioni.csv` — rotazioni da correggere rispetto alla CPL ufficiale, ognuna legata al codice LCSC con cui è stata verificata
     nell'anteprima JLCPCB. `local/cpl/cpl.csv` è la CPL da caricare: è GENERATA da `python3 scripts/build.py`, non modificarla a mano
     (`check.py` dà errore se non è aggiornata).

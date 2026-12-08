@@ -6,13 +6,14 @@ Il progetto, e ogni sua evoluzione, vive sul sito ufficiale → https://angelo-a
 
 Noi scarichiamo le versioni ufficiali e aggiungiamo ciò che serve per costruirlo facilmente:
 - `upstream/` — i file ufficiali, **non modificati**, della versione adottata (vedi `upstream/VERSION.md`)
-- `local/bom/` — la nostra BOM di acquisto per JLCPCB, con le alternative trovate ordine dopo ordine
+- `local/bom/` — la nostra BOM di acquisto per JLCPCB (`bom.csv`, con le alternative trovate ordine dopo ordine) e quella da caricare (`bom-jlcpcb.csv`)
+- `local/cpl/` — la CPL da caricare (`cpl.csv`) e le correzioni di rotazione rispetto all'originale
 - `local/stl/` — la scatola con il tag Gorgo Lab (derivata dall'originale)
 - `orders/` — cosa abbiamo ordinato, cosa abbiamo sostituito, com'è andata
 - `docs/decisioni.md` — perché abbiamo fatto certe scelte
 - `TODO.md` — cose ancora da fare o da esplorare
 
-**Voglio solo ordinare la scheda:** scarica l'ultima Release e segui `docs/come-ordinare.md`.
+**Voglio solo ordinare la scheda:** segui la guida passo passo su https://angelo.gorgolab.it (in preparazione).
 
 Versione ufficiale adottata: vedi `upstream/VERSION.md` · Nostra revisione: v3.0-lab.1 (proposta)
 

@@ -4,9 +4,10 @@
 uso:
     python3 scripts/build.py
 
-per ora genera solo local/cpl/cpl.csv: la CPL ufficiale di upstream/cpl/ con le rotazioni
-di local/cpl/correzioni.csv, nello stesso formato dell'export EasyEDA che JLCPCB accetta già.
-senza correzioni è identica byte per byte all'originale.
+genera:
+- local/cpl/cpl.csv: la CPL ufficiale di upstream/cpl/ con le rotazioni di local/cpl/correzioni.csv,
+  nello stesso formato dell'export EasyEDA che JLCPCB accetta già. senza correzioni è identica byte per byte all'originale.
+- local/bom/bom-jlcpcb.csv: le quattro colonne JLCPCB di local/bom/bom.csv, senza alternative e note.
 
 prima di generare esegue i controlli di check.py: se trova errori non genera niente.
 solo libreria standard.
@@ -21,7 +22,7 @@ import check  # noqa: E402
 
 
 def main():
-    # cpl.csv non si controlla qui: è proprio il file che stiamo per rigenerare
+    # i file generati non si controllano qui: sono proprio quelli che stiamo per rigenerare
     if check.main(["check.py"], check_generated=False) != 0:
         print("\nbuild interrotto: correggi prima gli errori di check.py")
         return 1
@@ -35,6 +36,9 @@ def main():
         print(f"  corretto {line}")
     if not applied:
         print("  nessuna correzione: identica all'originale")
+
+    check.GENERATED_BOM.write_bytes(check.generate_bom())
+    print(f"BOM generata: {check.GENERATED_BOM.relative_to(check.ROOT)}")
     return 0
 
 
