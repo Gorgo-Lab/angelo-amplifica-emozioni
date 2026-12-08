@@ -8,7 +8,7 @@ Appunti sparsi. Si cancella man mano che si risolve.
 - `scripts/build.py`: oggi genera solo `local/cpl/cpl.csv`. Manca l'export della BOM per l'utente (CSV con le colonne JLCPCB, più un .xlsx con le istruzioni), da mettere in `local/`
 - `check.py --strict`: gli avvisi (codici non verificati) diventano errori, da usare prima della release
 - `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore (tenere anche il sorgente del modello)
-- `docs/come-ordinare.md`: guida con screenshot per chi non è tecnico
+- `webpage/`: guida all'ordine con screenshot (GitHub Pages, angelo.gorgolab.it). Vedi decisioni.md
 - il manuale ufficiale è un .pub (Publisher): cercare un PDF sul sito, altrimenti rimandare al sito
 
 ## Passivi Extended → Basic

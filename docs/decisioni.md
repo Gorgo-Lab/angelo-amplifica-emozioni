@@ -46,4 +46,12 @@ Per questo si usano solo codici LCSC verificati sulla pagina del componente.
 - **Gli utenti ricevono un .xlsx generato**, distribuito con una Release, e non toccano mai il CSV: Excel in italiano usa `;` e rovina Ω e µ.
 - **Niente datasheet nel repo:** si scaricano dalla pagina JLCPCB/LCSC del codice.
 - **JLCPCB non permette di condividere un ordine tra account.** Valutati Seeed Fusion (link monouso valido 7 giorni) e PCBWay Shared Projects.
+- **La guida all'ordine è un sito statico in `webpage/`**, servito da GitHub Pages su angelo.gorgolab.it. Sostituisce l'idea di `docs/come-ordinare.md`:
+  una sola fonte invece di un markdown e un sito da tenere allineati. È una checklist passo passo per l'ordine su JLCPCB, non una presentazione
+  del progetto (quella sta sul sito ufficiale, a cui si rimanda). I file da caricare si scaricano dal sito, nel passo in cui servono, così chi non è tecnico
+  non passa da GitHub. La CI pubblica i file dell'ultimo tag `v*-lab.*` e non quelli di `main`, perché su `main` può esserci una BOM a metà verifica.
+  Il progresso della checklist si salva nel browser, con un tasto per azzerarlo. Gli screenshot riportano la data: si ricontrollano a ogni nostro ordine.
+  Tecnologia: HTML scritto a mano e un po' di CSS e JS. Scartati VitePress e Astro (una toolchain Node da mantenere per una o due pagine).
+  Scartato `docs/guida/` (mescolerebbe documenti interni e pubblici). `webpage/` è l'unica cartella di primo livello in più rispetto a `upstream/` e `local/`,
+  ammessa perché contiene il sorgente del sito e non file di release.
 - **La scatola con il tag è un'opera derivata:** va distribuita in CC BY-SA 4.0 con attribuzione all'autore.
