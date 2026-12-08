@@ -21,15 +21,15 @@ jobs:
     if: github.ref == 'refs/heads/website'  # anche se lanciato a mano, si pubblica solo website
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # servono i tag per mostrare la versione
       - name: Controlli
         run: python3 scripts/check.py  # se BOM o CPL non sono coerenti non si pubblica niente
       - name: Costruisci il sito
         run: python3 scripts/site.py --out _site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -41,4 +41,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
