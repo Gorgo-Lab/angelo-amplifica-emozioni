@@ -21,6 +21,16 @@ Si aggiorna quando si prende una decisione nuova. Lo storico delle modifiche è 
 
 Ripiego per R7 se è esaurito: escluderlo dall'assemblaggio e montare a mano un RV097NS 50K generico.
 
+**Rotazioni nella CPL: correzioni in `local/cpl/correzioni.csv`.** Su JLCPCB almeno un integrato appare ruotato di 90°
+rispetto al footprint e finora andava corretto a mano a ogni ordine. La CPL ufficiale è coerente con i Gerber (il pin 1 di U1 e U2 sta dal lato della tacca della serigrafia):
+lo scarto nasce dal modello della libreria JLCPCB per quel codice LCSC, che ha lo 0° orientato diversamente. Per questo ogni correzione indica il codice con cui è stata verificata,
+e `check.py` dà errore se la BOM cambia codice o se cambia la rotazione nella CPL upstream: in entrambi i casi la correzione va riverificata nell'anteprima JLCPCB.
+`scripts/build.py` genera `local/cpl/cpl.csv`, la CPL da caricare, nello stesso formato dell'originale (senza correzioni è identica byte per byte).
+Sta in `local/` ed è versionata, insieme al resto della nostra release, così chi non è tecnico vede solo due cartelle: `upstream/` e `local/`. Scartata una cartella `dist/` separata.
+Il rischio di un file generato in git, cioè dimenticare di rigenerarlo, è coperto da `check.py`, che dà errore se `cpl.csv` non corrisponde a upstream più le correzioni.
+Scartato modificare a mano una copia della CPL: al prossimo import non si distinguerebbe più la modifica nostra da quella dell'autore. Le correzioni restano righe leggibili in `correzioni.csv`.
+Quando si verifica una rotazione bisogna controllare il **puntino del pin 1**, non solo che i pin cadano sui pad: con 180° i pin combaciano ma l'integrato è montato al contrario.
+
 **L'export EasyEDA non è affidabile.** In diverse righe il "Manufacturer Part" non corrisponde al codice LCSC
 (C1 indica 2.2µF invece di 330n, R1 47Ω invece di 470, C2 22nF, R3 6.8kΩ, C7 100nF).
 Per questo si usano solo codici LCSC verificati sulla pagina del componente.

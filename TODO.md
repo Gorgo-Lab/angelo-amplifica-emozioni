@@ -3,7 +3,8 @@
 Appunti sparsi. Si cancella man mano che si risolve.
 
 ## Verso la prima release v3.0-lab.1
-- `scripts/build.py`: `local/bom/bom.csv` → `dist/` (CSV con le colonne JLCPCB, più un .xlsx con le istruzioni per l'utente)
+- correzioni di rotazione in `local/cpl/correzioni.csv`: serve sapere da un'anteprima JLCPCB designatore, rotazione finale e codice LCSC (vedi decisioni.md)
+- `scripts/build.py`: oggi genera solo `local/cpl/cpl.csv`. Manca l'export della BOM per l'utente (CSV con le colonne JLCPCB, più un .xlsx con le istruzioni), da mettere in `local/`
 - `check.py --strict`: gli avvisi (codici non verificati) diventano errori, da usare prima della release
 - `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore (tenere anche il sorgente del modello)
 - `docs/come-ordinare.md`: guida con screenshot per chi non è tecnico

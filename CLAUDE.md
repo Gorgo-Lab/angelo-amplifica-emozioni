@@ -16,10 +16,13 @@ Prima di qualsiasi modifica leggi `docs/decisioni.md` (contesto e decisioni già
 - `local/` — solo nostre aggiunte. Ogni file derivato deve dichiarare su quale versione upstream si basa.
   - `local/bom/bom.csv` è la fonte di verità per gli acquisti. UTF-8, separatore virgola.
     Le prime quattro colonne sono quelle richieste da JLCPCB: Comment, Designator, Footprint, JLCPCB Part #.
+  - `local/cpl/correzioni.csv` — rotazioni da correggere rispetto alla CPL ufficiale, ognuna legata al codice LCSC con cui è stata verificata
+    nell'anteprima JLCPCB. `local/cpl/cpl.csv` è la CPL da caricare: è GENERATA da `python3 scripts/build.py`, non modificarla a mano
+    (`check.py` dà errore se non è aggiornata).
   - `local/stl/` — scatola con il tag. Conserva anche il file sorgente del modello, non solo l'STL.
 - `orders/AAAA-MM-GG.md` — un file per ogni ordine reale.
 - Errori trovati nei file ufficiali: **non si correggono in upstream/**. Si aggirano in `local/` e si documentano in `docs/decisioni.md`.
-- `dist/` (quando esisterà) è GENERATO dagli script: non modificarlo a mano.
+- La struttura per chi non è tecnico resta questa: `upstream/` (i file originali) e `local/` (la nostra release). Non aggiungere altre cartelle di primo livello per i file da pubblicare.
 
 ## Versioni
 Le nostre release si chiamano `v<upstream>-lab.<n>`, per esempio `v3.0-lab.1`.
@@ -40,7 +43,7 @@ e riverifica BOM e STL guardando il diff dell'import.
 8. Prima di decisioni non reversibili o architetturali, chiedi all'utente.
 
 ## Convenzioni dei commit
-Messaggi in italiano, formato `tipo(ambito): sintesi`, con ambito `upstream`, `bom`, `stl`, `orders`, `docs` o `scripts`.
+Messaggi in italiano, formato `tipo(ambito): sintesi`, con ambito `upstream`, `bom`, `cpl`, `stl`, `orders`, `docs` o `scripts`.
 Nel corpo scrivi problema, causa e soluzione. Esempio:
 ```
 fix(bom): J1,J2 duplicati nel designator

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""controllo di coerenza della BOM di acquisto rispetto alla CPL ufficiale.
+"""controllo di coerenza della BOM di acquisto e delle correzioni CPL rispetto alla CPL ufficiale.
 
 uso:
     python3 scripts/check.py                  # controlla local/bom/bom.csv
@@ -19,6 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BOM = ROOT / "local" / "bom" / "bom.csv"
 CPL_DIR = ROOT / "upstream" / "cpl"
+CORRECTIONS = ROOT / "local" / "cpl" / "correzioni.csv"
+GENERATED_CPL = ROOT / "local" / "cpl" / "cpl.csv"
+CORRECTION_COLUMNS = ["Designator", "JLCPCB Part #", "Rotazione upstream", "Rotazione corretta", "Motivo", "Verificato il"]
 
 REQUIRED_COLUMNS = ["Comment", "Designator", "Footprint", "JLCPCB Part #"]
 LCSC_CODE = re.compile(r"^C\d+$")
@@ -66,18 +69,28 @@ def find_cpl(report):
 
 
 def load_cpl(path, report):
-    """restituisce {designatore: footprint} e segnala i duplicati nella CPL."""
+    """restituisce {designatore: riga della CPL} e segnala i duplicati nella CPL."""
     _, rows = read_table(path)
-    footprints = {}
+    cpl = {}
     for row in rows:
         des = row["Designator"].strip()
-        if des in footprints:
+        if des in cpl:
             report.error(f"CPL: designatore {des} duplicato")
-        footprints[des] = row["Footprint"].strip()
-    return footprints
+        cpl[des] = row
+    return cpl
+
+
+def check_date(value, where, report):
+    try:
+        date = datetime.date.fromisoformat(value)
+        if date > datetime.date.today():
+            report.error(f"{where}: {DATE_COLUMN} {value} è nel futuro")
+    except ValueError:
+        report.error(f"{where}: {DATE_COLUMN} {value!r} non nel formato AAAA-MM-GG")
 
 
 def check_bom(path, cpl, report):
+    """controlla la BOM e restituisce {designatore: codice JLCPCB primario}."""
     fieldnames, rows = read_table(path)
     name = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
 
@@ -87,11 +100,11 @@ def check_bom(path, cpl, report):
         )
         missing = [c for c in REQUIRED_COLUMNS if c not in fieldnames]
         if missing:
-            return  # senza queste colonne gli altri controlli non hanno senso
+            return {}  # senza queste colonne gli altri controlli non hanno senso
 
     alt_columns = [c for c in fieldnames if re.fullmatch(r"Alt\d+", c)]
     seen = {}  # designatore -> riga in cui compare la prima volta
-    today = datetime.date.today()
+    codes = {}  # designatore -> codice JLCPCB primario
 
     # la riga 1 è l'intestazione, quindi i dati partono dalla 2 (come in un foglio di calcolo)
     for line, row in enumerate(rows, start=2):
@@ -111,13 +124,16 @@ def check_bom(path, cpl, report):
             else:
                 seen[des] = line
 
-            expected = cpl.get(des)
+            expected = cpl[des]["Footprint"].strip() if des in cpl else None
             if expected is not None and row["Footprint"].strip() != expected:
                 report.error(
                     f"{where}: footprint di {des} {row['Footprint']!r} diverso dalla CPL ({expected!r})"
                 )
 
         code = row["JLCPCB Part #"].strip()
+        for des in designators:
+            if des:
+                codes.setdefault(des, code)
         if not LCSC_CODE.match(code):
             report.error(f"{where}: codice JLCPCB {code!r} non nel formato C<numero>")
         for col in alt_columns:
@@ -128,13 +144,7 @@ def check_bom(path, cpl, report):
                 report.warn(f"{where}: {col} uguale al codice primario ({code})")
 
         if DATE_COLUMN in row:
-            value = (row[DATE_COLUMN] or "").strip()
-            try:
-                date = datetime.date.fromisoformat(value)
-                if date > today:
-                    report.error(f"{where}: {DATE_COLUMN} {value} è nel futuro")
-            except ValueError:
-                report.error(f"{where}: {DATE_COLUMN} {value!r} non nel formato AAAA-MM-GG")
+            check_date((row[DATE_COLUMN] or "").strip(), where, report)
 
         status = (row.get(VERIFY_COLUMN) or "").upper()
         if any(marker in status for marker in UNVERIFIED_MARKERS):
@@ -146,20 +156,125 @@ def check_bom(path, cpl, report):
         report.error(f"{name}: designatori non presenti nella CPL: {', '.join(only_bom)}")
     if only_cpl := sorted(cpl_set - bom_set):
         report.error(f"{name}: designatori della CPL mancanti nella BOM: {', '.join(only_cpl)}")
+    return codes
 
 
-def main(argv):
+def parse_rotation(value, where, column, report):
+    try:
+        rot = float(value)
+    except ValueError:
+        report.error(f"{where}: {column} {value!r} non è un numero")
+        return None
+    if not 0 <= rot < 360:
+        report.error(f"{where}: {column} {value} fuori dall'intervallo 0-359")
+        return None
+    return rot
+
+
+def check_corrections(cpl, codes, report):
+    """le correzioni valgono per una versione della CPL e per un codice LCSC: se uno dei due cambia, vanno riverificate."""
+    if not CORRECTIONS.exists():
+        return 0
+    name = CORRECTIONS.relative_to(ROOT)
+    fieldnames, rows = read_table(CORRECTIONS)
+    if fieldnames != CORRECTION_COLUMNS:
+        report.error(f"{name}: le colonne devono essere {CORRECTION_COLUMNS}, trovate {fieldnames}")
+        return 0
+
+    seen = set()
+    for line, row in enumerate(rows, start=2):
+        where = f"{name}:{line}"
+        des = row["Designator"].strip()
+        if des in seen:
+            report.error(f"{where}: {des} ha già una correzione")
+        seen.add(des)
+        if des not in cpl:
+            report.error(f"{where}: {des} non è nella CPL")
+            continue
+
+        code = row["JLCPCB Part #"].strip()
+        if des in codes and code != codes[des]:
+            report.error(
+                f"{where}: la correzione di {des} è stata verificata con {code}, ma la BOM usa {codes[des]}: "
+                "riverificare la rotazione nell'anteprima JLCPCB e aggiornare la riga"
+            )
+
+        upstream = parse_rotation(row["Rotazione upstream"].strip(), where, "Rotazione upstream", report)
+        corrected = parse_rotation(row["Rotazione corretta"].strip(), where, "Rotazione corretta", report)
+        actual = parse_rotation(cpl[des]["Rotation"].strip(), f"CPL {des}", "Rotation", report)
+        if upstream is not None and actual is not None and upstream != actual:
+            report.error(
+                f"{where}: {des} nella CPL upstream ha rotazione {cpl[des]['Rotation'].strip()}, non {row['Rotazione upstream'].strip()}: "
+                "la CPL è cambiata, riverificare la correzione"
+            )
+        if upstream is not None and corrected is not None and upstream == corrected:
+            report.error(f"{where}: la rotazione corretta di {des} è uguale a quella upstream")
+
+        if not row["Motivo"].strip():
+            report.error(f"{where}: manca il motivo della correzione di {des}")
+        check_date(row["Verificato il"].strip(), where, report)
+    return len(rows)
+
+
+def format_rotation(value):
+    rot = float(value)
+    return str(int(rot)) if rot.is_integer() else str(rot)
+
+
+def generate_cpl(cpl_path):
+    """CPL ufficiale con le rotazioni di correzioni.csv, nello stesso formato dell'export EasyEDA
+    (UTF-16LE, tab, intestazione senza virgolette, dati tra virgolette). restituisce (bytes, correzioni applicate)."""
+    text = cpl_path.read_bytes().decode("utf-16")
+    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter="\t"))
+    header, data = rows[0], rows[1:]
+    des_col = header.index("Designator")
+    rot_col = header.index("Rotation")
+
+    corrections = {}
+    if CORRECTIONS.exists():
+        _, corr_rows = read_table(CORRECTIONS)
+        corrections = {r["Designator"].strip(): r["Rotazione corretta"].strip() for r in corr_rows}
+
+    applied = []
+    for row in data:
+        des = row[des_col]
+        if des in corrections:
+            old = row[rot_col]
+            row[rot_col] = format_rotation(corrections[des])
+            applied.append(f"{des}: {old} -> {row[rot_col]}")
+
+    out = io.StringIO(newline="")
+    out.write("\t".join(header) + "\n")
+    csv.writer(out, delimiter="\t", quoting=csv.QUOTE_ALL, lineterminator="\n").writerows(data)
+    return b"\xff\xfe" + out.getvalue().encode("utf-16-le"), applied
+
+
+def check_generated_cpl(cpl_path, report):
+    name = GENERATED_CPL.relative_to(ROOT)
+    if not GENERATED_CPL.exists():
+        report.error(f"{name} mancante: esegui python3 scripts/build.py")
+    elif GENERATED_CPL.read_bytes() != generate_cpl(cpl_path)[0]:
+        report.error(f"{name} non aggiornata rispetto a upstream e correzioni.csv: esegui python3 scripts/build.py")
+
+
+def main(argv, check_generated=True):
     report = Report()
     boms = [Path(a).resolve() for a in argv[1:]] or [DEFAULT_BOM]
 
     cpl_path = find_cpl(report)
     cpl = load_cpl(cpl_path, report) if cpl_path else {}
 
+    codes = {}
     for bom in boms:
         if not bom.exists():
             report.error(f"{bom}: file non trovato")
             continue
-        check_bom(bom, cpl, report)
+        result = check_bom(bom, cpl, report)
+        if bom == DEFAULT_BOM:
+            codes = result
+    n_corrections = check_corrections(cpl, codes, report)
+    if check_generated and cpl_path and not report.errors:
+        check_generated_cpl(cpl_path, report)
 
     for w in report.warnings:
         print(f"AVVISO  {w}")
@@ -169,7 +284,7 @@ def main(argv):
     if report.errors:
         print(f"\n{len(report.errors)} errori, {len(report.warnings)} avvisi")
         return 1
-    print(f"OK: {len(cpl)} designatori coerenti con la CPL, {len(report.warnings)} avvisi")
+    print(f"OK: {len(cpl)} designatori coerenti con la CPL, {n_corrections} correzioni CPL, {len(report.warnings)} avvisi")
     return 0
 
 
