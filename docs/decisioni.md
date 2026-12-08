@@ -71,4 +71,6 @@ Per questo si usano solo codici LCSC verificati sulla pagina del componente.
   Scartati sia il collegamento al CSS del sito ufficiale sia la copia del suo foglio di stile: legherebbero la guida ai cambiamenti di un altro sito
   e porterebbero molte regole che qui non servono. I caratteri sono serviti dal sito, come fa www.gorgolab.it, perché con Google Fonts l'IP di ogni visitatore
   andrebbe a Google. Il logo è un marchio dell'associazione e non rientra nella CC BY-SA del repository: è scritto in `webpage/README.md`.
+- **Nella guida consigliamo LeadFree HASL** come finitura (JLCPCB a dicembre 2026 propone OSP) e la categoria doganale
+  `Reserch\Education\DIY\Entertainment` come Product Description. Decisione dell'utente il 2026-12-08.
 - **La scatola con il tag è un'opera derivata:** va distribuita in CC BY-SA 4.0 con attribuzione all'autore.

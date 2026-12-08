@@ -8,9 +8,8 @@ Appunti sparsi. Si cancella man mano che si risolve.
 - `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore (tenere anche il sorgente del modello)
 - `webpage/`: scheletro fatto. Da completare con l'ordine in arrivo (cercare `TODO` negli .html):
   - screenshot mancanti: `passo-1-account.png` e `passo-9-pagamento.png` (gli altri sono fatti, vedi `webpage/README.md`)
-  - Surface Finish: JLCPCB propone OSP, decidere se va bene o se consigliare LeadFree HASL
-  - Product Description (serve per la dogana): decidere quale categoria consigliare
   - spedizione, IVA/dogana per l'Italia
+  - Product Description: verificare il nome esatto della voce DIY nel sottomenu (non l'abbiamo ancora aperto)
 - GitHub: creare il branch `website`; Settings → Pages → Source "GitHub Actions"; Settings → Environments → github-pages: aggiungere `website`
   ai branch che possono pubblicare (di default solo main); dominio angelo.gorgolab.it, Enforce HTTPS, dominio verificato a livello di organizzazione
 - il manuale ufficiale è un .pub (Publisher): cercare un PDF sul sito, altrimenti rimandare al sito
