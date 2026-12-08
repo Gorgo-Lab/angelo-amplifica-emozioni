@@ -1,1 +1,2 @@
 Designator,JLCPCB Part #,Rotazione upstream,Rotazione corretta,Motivo,Verificato il
+U2,C23573,180,90,"Nell'anteprima JLCPCB il modello di C23573 appare ruotato di 90° rispetto ai pad (pin sui lati corti). Ruotato di 90° in senso orario: pin 1 del modello sul pad del pin 1, in basso a destra, lato tacca della serigrafia",2026-12-08

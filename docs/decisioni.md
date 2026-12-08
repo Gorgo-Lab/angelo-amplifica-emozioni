@@ -21,8 +21,9 @@ Si aggiorna quando si prende una decisione nuova. Lo storico delle modifiche è 
 
 Ripiego per R7 se è esaurito: escluderlo dall'assemblaggio e montare a mano un RV097NS 50K generico.
 
-**Rotazioni nella CPL: correzioni in `local/cpl/correzioni.csv`.** Su JLCPCB almeno un integrato appare ruotato di 90°
-rispetto al footprint e finora andava corretto a mano a ogni ordine. La CPL ufficiale è coerente con i Gerber (il pin 1 di U1 e U2 sta dal lato della tacca della serigrafia):
+**Rotazioni nella CPL: correzioni in `local/cpl/correzioni.csv`.** Su JLCPCB U2 (LM386, C23573) appare ruotato di 90°
+rispetto al footprint e finora andava corretto a mano a ogni ordine. Per U1 (TL072, C6961) l'anteprima non mostra il modello 3D: non si può verificare e
+non lo correggiamo per analogia, perché è un altro codice e la libreria potrebbe orientarlo diversamente. La CPL ufficiale è coerente con i Gerber (il pin 1 di U1 e U2 sta dal lato della tacca della serigrafia):
 lo scarto nasce dal modello della libreria JLCPCB per quel codice LCSC, che ha lo 0° orientato diversamente. Per questo ogni correzione indica il codice con cui è stata verificata,
 e `check.py` dà errore se la BOM cambia codice o se cambia la rotazione nella CPL upstream: in entrambi i casi la correzione va riverificata nell'anteprima JLCPCB.
 `scripts/build.py` genera `local/cpl/cpl.csv`, la CPL da caricare, nello stesso formato dell'originale (senza correzioni è identica byte per byte).
