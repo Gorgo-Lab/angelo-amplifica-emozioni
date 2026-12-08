@@ -2,28 +2,26 @@
 """costruisce il sito della guida all'ordine (webpage/) in una cartella pronta per GitHub Pages.
 
 uso:
-    python3 scripts/site.py                 # usa l'ultimo tag v*-lab.*
-    python3 scripts/site.py --ref v3.0-lab.1
-    python3 scripts/site.py --out _site     # cartella di uscita (default: _site)
+    python3 scripts/site.py                 # cartella di uscita _site
+    python3 scripts/site.py --out altro
 
 anteprima in locale:
     python3 scripts/site.py && python3 -m http.server -d _site
 
 cosa fa:
-- copia webpage/ nella cartella di uscita (tranne README.md);
-- prende dal tag i file da caricare su JLCPCB: Gerber (upstream/gerber/, non modificato),
-  local/bom/bom-jlcpcb.csv e local/cpl/cpl.csv, e li mette in files/ con la versione nel nome;
+- copia webpage/ nella cartella di uscita (tranne README.md e .gitkeep);
+- copia in files/ i file da caricare su JLCPCB, con la versione nel nome: Gerber (upstream/gerber/, non modificato),
+  local/bom/bom-jlcpcb.csv e local/cpl/cpl.csv;
 - sostituisce nei .html i segnaposto {{...}}: versione, data, nomi dei file, alternative della BOM.
 
-i file vengono SEMPRE dal tag, mai dalla cartella di lavoro: su main può esserci una BOM a metà verifica.
-se non esiste ancora nessun tag v*-lab.* usa HEAD e mostra in cima alla pagina un avviso di anteprima.
+i file sono quelli della cartella di lavoro. in CI è il branch website: si pubblica facendo il merge di main in website
+(vedi docs/decisioni.md). la versione è il tag v*-lab.* se il commit ne ha uno, altrimenti data e commit.
 solo libreria standard.
 """
 
 import argparse
 import csv
 import html
-import io
 import json
 import shutil
 import subprocess
@@ -32,62 +30,45 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEBPAGE = ROOT / "webpage"
-TAG_PATTERN = "v*-lab.*"
 SKIP = {"README.md", ".gitkeep"}
 
 
-def git(*args, binary=False):
-    out = subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True)
-    return out.stdout if binary else out.stdout.decode("utf-8").strip()
+def git(*args):
+    out = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else ""
 
 
-def latest_tag():
-    tags = git("tag", "--list", TAG_PATTERN, "--sort=-v:refname").splitlines()
-    return tags[0] if tags else None
+def version():
+    """(versione da mostrare, data del commit)."""
+    date = git("log", "-1", "--format=%cs")
+    tag = git("describe", "--tags", "--exact-match", "--match", "v*-lab.*", "HEAD")
+    return tag or f"{date}-{git('rev-parse', '--short', 'HEAD')}", date
 
 
-def show(ref, path):
-    return git("show", f"{ref}:{path}", binary=True)
-
-
-def gerber_path(ref):
-    files = [f for f in git("ls-tree", "--name-only", f"{ref}:upstream/gerber/").splitlines() if f.endswith(".zip")]
+def gerber_path():
+    files = sorted((ROOT / "upstream" / "gerber").glob("*.zip"))
     if len(files) != 1:
-        sys.exit(f"in upstream/gerber/ di {ref} serve esattamente uno zip, trovati {len(files)}")
-    return f"upstream/gerber/{files[0]}"
+        sys.exit(f"in upstream/gerber/ serve esattamente uno zip, trovati {len(files)}")
+    return files[0]
 
 
-def alternatives(ref):
+def alternatives():
     """righe di bom.csv utili alla ricerca delle alternative nella pagina di aiuto."""
-    text = show(ref, "local/bom/bom.csv").decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(text))
-    alt_columns = [c for c in reader.fieldnames if c.startswith("Alt") and c[3:].isdigit()]
-    rows = []
-    for row in reader:
-        rows.append({
+    with open(ROOT / "local" / "bom" / "bom.csv", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        alt_columns = [c for c in reader.fieldnames if c.startswith("Alt") and c[3:].isdigit()]
+        return [{
             "designatori": [d.strip() for d in row["Designator"].split(",") if d.strip()],
             "valore": row["Comment"].strip(),
             "codice": row["JLCPCB Part #"].strip(),
             "alternative": [row[c].strip() for c in alt_columns if (row[c] or "").strip()],
-            "regola": (row.get("Regola sostituzione") or "").strip(),
-        })
-    return rows
+        } for row in reader]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--ref", help="tag o commit da cui prendere i file (default: ultimo tag v*-lab.*)")
     parser.add_argument("--out", default="_site", help="cartella di uscita (default: _site)")
     args = parser.parse_args()
-
-    ref = args.ref or latest_tag()
-    preview = ref is None
-    if preview:
-        ref = "HEAD"
-        print(f"AVVISO  nessun tag {TAG_PATTERN}: uso HEAD e la pagina mostra l'avviso di anteprima")
-    version = ref if not preview else f"anteprima {git('rev-parse', '--short', 'HEAD')}"
-    slug = ref if not preview else "anteprima"
-    date = git("log", "-1", "--format=%cs", ref)
 
     out = Path(args.out).resolve()
     if out == ROOT or ROOT.is_relative_to(out):
@@ -96,25 +77,21 @@ def main():
         shutil.rmtree(out)
     shutil.copytree(WEBPAGE, out, ignore=lambda d, names: [n for n in names if n in SKIP])
 
+    ver, date = version()
     files = {
-        "FILE_GERBER": (gerber_path(ref), f"angelo-{slug}-gerber.zip"),
-        "FILE_BOM": ("local/bom/bom-jlcpcb.csv", f"angelo-{slug}-bom.csv"),
-        "FILE_CPL": ("local/cpl/cpl.csv", f"angelo-{slug}-cpl.csv"),
+        "FILE_GERBER": (gerber_path(), f"angelo-{ver}-gerber.zip"),
+        "FILE_BOM": (ROOT / "local" / "bom" / "bom-jlcpcb.csv", f"angelo-{ver}-bom.csv"),
+        "FILE_CPL": (ROOT / "local" / "cpl" / "cpl.csv", f"angelo-{ver}-cpl.csv"),
     }
     (out / "files").mkdir()
     for source, name in files.values():
-        (out / "files" / name).write_bytes(show(ref, source))
+        shutil.copyfile(source, out / "files" / name)
 
-    banner = ""
-    if preview:
-        banner = ('<p class="anteprima">Anteprima: questi file non sono ancora una release del Gorgo Lab. '
-                  "Non usarli per un ordine.</p>")
     # "</" nel JSON chiuderebbe il tag <script>: si evita con l'escape
-    alt_json = json.dumps(alternatives(ref), ensure_ascii=False).replace("</", "<\\/")
+    alt_json = json.dumps(alternatives(), ensure_ascii=False).replace("</", "<\\/")
     tokens = {
-        "VERSIONE": html.escape(version),
+        "VERSIONE": html.escape(ver),
         "DATA": date,
-        "AVVISO_ANTEPRIMA": banner,
         "ALTERNATIVE_JSON": alt_json,
         **{key: f"files/{name}" for key, (_, name) in files.items()},
     }
@@ -128,7 +105,7 @@ def main():
             sys.exit(f"{page.relative_to(out)}: segnaposto non sostituito: {left!r}")
         page.write_text(text, encoding="utf-8")
 
-    print(f"sito generato in {out} da {ref} ({date})")
+    print(f"sito generato in {out}, versione {ver}")
     for _, name in files.values():
         print(f"  files/{name}")
     return 0

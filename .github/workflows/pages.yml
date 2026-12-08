@@ -1,15 +1,10 @@
-# pubblica la guida all'ordine (webpage/) su GitHub Pages.
-# i file da scaricare vengono sempre dall'ultimo tag v*-lab.*, non da main: vedi scripts/site.py.
+# pubblica la guida all'ordine (webpage/) su GitHub Pages a ogni push sul branch website.
+# si pubblica facendo il merge di main in website: su main può esserci una BOM a metà verifica.
 name: Guida all'ordine
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "webpage/**"
-      - "scripts/site.py"
-      - ".github/workflows/pages.yml"
-    tags: ["v*-lab.*"]  # per i tag i filtri sui percorsi non valgono: ogni release ripubblica
+    branches: [website]
   workflow_dispatch:
 
 permissions:
@@ -23,13 +18,14 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/website'  # anche se lanciato a mano, si pubblica solo website
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # servono tutti i tag per trovare l'ultima release
+          fetch-depth: 0  # servono i tag per mostrare la versione
       - name: Controlli
-        run: python3 scripts/check.py
+        run: python3 scripts/check.py  # se BOM o CPL non sono coerenti non si pubblica niente
       - name: Costruisci il sito
         run: python3 scripts/site.py --out _site
       - uses: actions/configure-pages@v5

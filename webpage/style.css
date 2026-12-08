@@ -26,11 +26,6 @@ code, .codice { font-family: ui-monospace, Menlo, Consolas, monospace; }
 .sottotitolo, .riferimenti, footer { color: var(--tenue); }
 .rassicurazioni li { margin-bottom: .25rem; }
 
-.anteprima {
-  margin: 0 0 1rem; padding: .75rem 1rem;
-  background: #fff4ce; border: 1px solid #e0c060; border-radius: 6px;
-}
-
 .progresso {
   position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; gap: .75rem;

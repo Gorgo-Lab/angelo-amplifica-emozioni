@@ -11,9 +11,8 @@ Appunti sparsi. Si cancella man mano che si risolve.
   - screenshot in `webpage/img/` (elenco dei nomi in `webpage/README.md`)
   - valori dei campi PCB e PCBA (finitura, quantità montate), descrizione prodotto, spedizione, IVA/dogana, costo indicativo
   - nomi esatti dei pulsanti per sostituire un componente nella schermata di abbinamento
-  - contatto del Gorgo Lab in `aiuto.html`
-- GitHub: Settings → Pages → Source "GitHub Actions", dominio angelo.gorgolab.it, Enforce HTTPS, dominio verificato a livello di organizzazione
-- workflow di release: sul tag `v*-lab.*` eseguire `check.py --strict` e creare la Release con BOM, CPL e Gerber (oggi il tag ripubblica solo il sito)
+- GitHub: creare il branch `website`; Settings → Pages → Source "GitHub Actions"; Settings → Environments → github-pages: aggiungere `website`
+  ai branch che possono pubblicare (di default solo main); dominio angelo.gorgolab.it, Enforce HTTPS, dominio verificato a livello di organizzazione
 - il manuale ufficiale è un .pub (Publisher): cercare un PDF sul sito, altrimenti rimandare al sito
 
 ## Passivi Extended → Basic

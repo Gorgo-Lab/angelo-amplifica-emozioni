@@ -24,8 +24,9 @@ Prima di qualsiasi modifica leggi `docs/decisioni.md` (contesto e decisioni già
   - `local/stl/` — scatola con il tag. Conserva anche il file sorgente del modello, non solo l'STL.
 - `orders/AAAA-MM-GG.md` — un file per ogni ordine reale.
 - `webpage/` — sorgente della guida all'ordine pubblicata su GitHub Pages (angelo.gorgolab.it): HTML statico scritto a mano,
-  CSS e poco JS, nessuna toolchain Node. Non contiene file di release: la CI ci copia i file dell'**ultima release taggata**
-  (mai quelli di `main`). Guida all'ordine, non presentazione del progetto: per quella si rimanda al sito ufficiale.
+  CSS e poco JS, nessuna toolchain Node. Non contiene file di release: `scripts/site.py` ci aggiunge BOM, CPL e Gerber.
+  Si pubblica **solo facendo il merge di `main` nel branch `website`**: la CI genera e pubblica a ogni push su `website`.
+  Non fare commit direttamente su `website`. Guida all'ordine, non presentazione del progetto: per quella si rimanda al sito ufficiale.
 - Errori trovati nei file ufficiali: **non si correggono in upstream/**. Si aggirano in `local/` e si documentano in `docs/decisioni.md`.
 - La struttura per chi non è tecnico resta questa: `upstream/` (i file originali) e `local/` (la nostra release). Non aggiungere altre cartelle di primo livello per i file da pubblicare.
   `webpage/` è l'unica eccezione, perché è il sorgente del sito e non contiene file di release (vedi decisioni.md).

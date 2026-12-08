@@ -57,12 +57,14 @@ Per questo si usano solo codici LCSC verificati sulla pagina del componente.
 - **La guida all'ordine è un sito statico in `webpage/`**, servito da GitHub Pages su angelo.gorgolab.it. Sostituisce l'idea di `docs/come-ordinare.md`:
   una sola fonte invece di un markdown e un sito da tenere allineati. È una checklist passo passo per l'ordine su JLCPCB, non una presentazione
   del progetto (quella sta sul sito ufficiale, a cui si rimanda). I file da caricare si scaricano dal sito, nel passo in cui servono, così chi non è tecnico
-  non passa da GitHub. La CI pubblica i file dell'ultimo tag `v*-lab.*` e non quelli di `main`, perché su `main` può esserci una BOM a metà verifica.
+  non passa da GitHub. **Si pubblica facendo il merge di `main` nel branch `website`**: la CI esegue `check.py`, genera il sito e lo pubblica.
+  Così una BOM a metà verifica su `main` non finisce online, e il merge è il gesto con cui si decide di pubblicare. Su `website` non si fanno commit diretti.
+  Scartato pubblicare dall'ultimo tag `v*-lab.*`: più complicato (file presi con `git show`, avviso di anteprima finché non c'è un tag), senza vantaggi reali.
   Il progresso della checklist si salva nel browser, con un tasto per azzerarlo. Gli screenshot riportano la data: si ricontrollano a ogni nostro ordine.
   Tecnologia: HTML scritto a mano e un po' di CSS e JS. Scartati VitePress e Astro (una toolchain Node da mantenere per una o due pagine).
   Scartato `docs/guida/` (mescolerebbe documenti interni e pubblici). `webpage/` è l'unica cartella di primo livello in più rispetto a `upstream/` e `local/`,
   ammessa perché contiene il sorgente del sito e non file di release.
-  `scripts/site.py` costruisce il sito: prende i file con `git show <tag>`, quindi mai dalla cartella di lavoro. Finché non c'è nessun tag `v*-lab.*`
-  usa HEAD e mostra un avviso "Anteprima, non usarli per un ordine". Le alternative sono inserite nella pagina come JSON, così funziona anche senza server.
+  `scripts/site.py` costruisce il sito con i file della cartella di lavoro. La versione mostrata è il tag `v*-lab.*` se il commit ne ha uno, altrimenti data e commit.
+  Le alternative sono inserite nella pagina come JSON, così funziona anche senza server.
   Gli screenshot mancanti diventano un riquadro con il nome del file atteso: per aggiungerli basta salvare il file in `webpage/img/`.
 - **La scatola con il tag è un'opera derivata:** va distribuita in CC BY-SA 4.0 con attribuzione all'autore.

@@ -8,8 +8,12 @@ Questo file non viene pubblicato.
 - `app.js`, `style.css` — checklist salvata nel browser, ricerca delle alternative, stile provvisorio
 - `img/` — screenshot
 
-I segnaposto `{{...}}` (versione, file da scaricare, alternative) li sostituisce `scripts/site.py`,
-prendendo i file dall'ultimo tag `v*-lab.*`. Aperti direttamente, i file HTML mostrano i segnaposto.
+I segnaposto `{{...}}` (versione, file da scaricare, alternative) li sostituisce `scripts/site.py`.
+Aperti direttamente, i file HTML mostrano i segnaposto.
+
+Per pubblicare: merge di `main` nel branch `website` e push. La CI controlla, genera e pubblica.
+
+    git switch website && git merge --ff-only main && git push && git switch main
 
 Anteprima in locale:
 
