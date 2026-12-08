@@ -7,7 +7,7 @@ Appunti sparsi. Si cancella man mano che si risolve.
 - `check.py --strict`: gli avvisi (codici non verificati) diventano errori, da usare prima della release
 - `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore (tenere anche il sorgente del modello)
 - `webpage/`: scheletro fatto. Da completare con l'ordine in arrivo (cercare `TODO` negli .html):
-  - screenshot mancanti: `passo-1-account.png` e `passo-9-pagamento.png` (gli altri sono fatti, vedi `webpage/README.md`)
+  - screenshot mancante: `passo-9-pagamento.png` (gli altri sono fatti, vedi `webpage/README.md`)
   - spedizione, IVA/dogana per l'Italia
   - Product Description: verificare il nome esatto della voce DIY nel sottomenu (non l'abbiamo ancora aperto)
 - GitHub: creare il branch `website`; Settings → Pages → Source "GitHub Actions"; Settings → Environments → github-pages: aggiungere `website`

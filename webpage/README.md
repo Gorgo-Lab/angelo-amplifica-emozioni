@@ -31,7 +31,7 @@ Nella didascalia di ogni passo scrivi la data dello screenshot: l'interfaccia di
 
 | File | Cosa mostra |
 |---|---|
-| `passo-1-account.png` | **manca**: registrazione su JLCPCB |
+| `passo-1-account.png` | il modulo di registrazione (ritagliato da uno screenshot del 2026-12-08) |
 | `passo-2-gerber.jpg` | i due lati della scheda dopo il caricamento dei Gerber |
 | `passo-3-opzioni.jpg` | opzioni della scheda (valori proposti da JLCPCB) |
 | `passo-4-assembly.jpg` | PCB Assembly attivato, Confirm Parts Placement su Yes |
