@@ -3,14 +3,14 @@
 Appunti sparsi. Si cancella man mano che si risolve.
 
 ## Verso la prima release v3.0-lab.1
-- U2 corretto in `local/cpl/correzioni.csv` (da 180 a 90): al prossimo ordine caricare `local/cpl/cpl.csv` e controllare che compaia già giusto
 - U1 (C6961): rotazione non verificabile perché l'anteprima JLCPCB non ha il modello 3D. Al primo ordine attivare "Confirm Parts Placement" e controllare il pin 1 (in alto a sinistra, lato tacca)
 - `check.py --strict`: gli avvisi (codici non verificati) diventano errori, da usare prima della release
 - `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore (tenere anche il sorgente del modello)
 - `webpage/`: scheletro fatto. Da completare con l'ordine in arrivo (cercare `TODO` negli .html):
-  - screenshot in `webpage/img/` (elenco dei nomi in `webpage/README.md`)
-  - valori dei campi PCB e PCBA (finitura, quantità montate), descrizione prodotto, spedizione, IVA/dogana, costo indicativo
-  - nomi esatti dei pulsanti per sostituire un componente nella schermata di abbinamento
+  - screenshot mancanti: `passo-1-account.png` e `passo-9-pagamento.png` (gli altri sono fatti, vedi `webpage/README.md`)
+  - Surface Finish: JLCPCB propone OSP, decidere se va bene o se consigliare LeadFree HASL
+  - Product Description (serve per la dogana): decidere quale categoria consigliare
+  - spedizione, IVA/dogana per l'Italia
 - GitHub: creare il branch `website`; Settings → Pages → Source "GitHub Actions"; Settings → Environments → github-pages: aggiungere `website`
   ai branch che possono pubblicare (di default solo main); dominio angelo.gorgolab.it, Enforce HTTPS, dominio verificato a livello di organizzazione
 - il manuale ufficiale è un .pub (Publisher): cercare un PDF sul sito, altrimenti rimandare al sito

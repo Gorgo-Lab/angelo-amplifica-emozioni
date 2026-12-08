@@ -32,17 +32,27 @@
       oppure il codice che risulta esaurito (per esempio <code>C77063</code>):</label></p>
     <p><input type="search" id="cerca" autocomplete="off" spellcheck="false" placeholder="C7 oppure C77063"></p>
     <div id="risultato" aria-live="polite"></div>
-    <p>Per sostituirlo, nella riga del componente esaurito clicca sulla ricerca, scrivi il nuovo codice e selezionalo.
-      Non serve ricaricare la BOM.</p>
-    <img src="img/aiuto-sostituisci.png" alt="Come cercare e selezionare un codice alternativo nella riga del componente">
-    <!-- TODO: verificare con l'ordine in arrivo i nomi esatti dei pulsanti nella schermata di abbinamento -->
+    <h3>Come sostituirlo su JLCPCB</h3>
+    <p>Non serve ricaricare la BOM. Il componente esaurito è in fondo all'elenco, con la scritta rossa <em>shortfall</em>.</p>
+    <img src="img/aiuto-esaurito.jpg" alt="La riga di C7 in fondo all'elenco, con la scritta 20 shortfall">
+    <ol>
+      <li>Clicca sulla <strong>lente</strong> in quella riga: si apre la finestra <em>Search Parts</em>.</li>
+      <li><strong>Cancella il testo già scritto nel campo di ricerca.</strong> JLCPCB lo riempie con il valore del componente,
+        e i primi risultati spesso <em>non</em> sono equivalenti, anche se il valore è lo stesso.
+        <img src="img/aiuto-ricerca-precompilata.jpg" alt="La finestra Search Parts con il testo 4.7n C0805 già scritto e molti risultati"></li>
+      <li>Scrivi il codice che ti abbiamo dato qui sopra, premi Invio e clicca su <em>Select</em>.</li>
+    </ol>
+    <img src="img/aiuto-sostituisci.jpg" alt="La finestra Search Parts con il codice C541577 cercato e il pulsante Select">
+    <p>In alto il numero di <em>Parts confirmed</em> torna uguale a quello dei componenti: hai finito, torna alla guida.</p>
   </section>
 
   <section id="anteprima">
     <h2>L'anteprima sembra diversa</h2>
     <p>Nell'anteprima i componenti a volte appaiono ruotati. Quelli che contano sono i due chip neri a otto piedini (U1 e U2):
       il <strong>puntino</strong> sul chip deve stare dalla stessa parte del segno disegnato sulla scheda.</p>
-    <img src="img/aiuto-anteprima.png" alt="Il puntino del pin 1 sui chip U1 e U2">
+    <img src="img/aiuto-anteprima.png" alt="U2 con il puntino in basso a destra, U1 senza chip disegnato">
+    <p>Su U2 il puntino del chip, il pallino viola e il cerchietto bianco disegnato sulla scheda stanno tutti nell'angolo in basso a destra: è giusto.
+      U1 invece compare senza chip, solo con le piazzole: è normale, JLCPCB non ha il disegno di quel componente.</p>
     <p>Se hai attivato <em>Confirm Parts Placement</em> un tecnico di JLCPCB controlla comunque prima del montaggio.
       Se hai un dubbio, fai uno screenshot e mandacelo.</p>
   </section>

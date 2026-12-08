@@ -31,16 +31,22 @@ Nella didascalia di ogni passo scrivi la data dello screenshot: l'interfaccia di
 
 | File | Cosa mostra |
 |---|---|
-| `passo-1-account.png` | registrazione su JLCPCB |
-| `passo-2-gerber.png` | pulsante Add gerber file e anteprima della scheda |
-| `passo-3-opzioni.png` | opzioni della scheda, con i campi da controllare evidenziati |
-| `passo-4-assembly.png` | sezione PCB Assembly attivata |
-| `passo-5-bom-cpl.png` | caricamento di BOM e CPL |
-| `passo-6-componenti.png` | elenco dei componenti abbinati |
-| `passo-7-anteprima.png` | anteprima corretta con i componenti |
-| `passo-8-carrello.png` | riepilogo e Save to cart |
-| `passo-9-pagamento.png` | spedizione e pagamento |
-| `aiuto-sostituisci.png` | ricerca di un codice alternativo nella riga di un componente |
-| `aiuto-anteprima.png` | puntino del pin 1 su U1 e U2 |
+| `passo-1-account.png` | **manca**: registrazione su JLCPCB |
+| `passo-2-gerber.jpg` | i due lati della scheda dopo il caricamento dei Gerber |
+| `passo-3-opzioni.jpg` | opzioni della scheda (valori proposti da JLCPCB) |
+| `passo-4-assembly.jpg` | PCB Assembly attivato, Confirm Parts Placement su Yes |
+| `passo-4-avviso-72-ore.jpg` | l'avviso delle 72 ore |
+| `passo-4-pcb.jpg` | la pagina PCB con il pulsante Next |
+| `passo-5-bom-cpl.jpg` | i pulsanti Add BOM File e Add CPL File |
+| `passo-6-componenti.jpg` | 23 componenti confermati |
+| `passo-7-anteprima.jpg` | anteprima Component Placements |
+| `passo-8-riepilogo.jpg` | Quote & Order: costi, Product Description, Save to cart |
+| `passo-9-pagamento.png` | **manca**: spedizione e pagamento |
+| `aiuto-esaurito.jpg` | la riga di C7 con "20 shortfall" (simulata con il vecchio codice C396760) |
+| `aiuto-ricerca-precompilata.jpg` | Search Parts con il testo precompilato e un X7R come primo risultato |
+| `aiuto-sostituisci.jpg` | Search Parts con C541577 cercato |
+| `aiuto-anteprima.png` | U2 e U1 ingranditi nell'anteprima |
+
+Gli screenshot `.jpg` sono stati fatti il 2026-12-08 con Claude in Chrome, sul preventivo, senza ordinare, e ritagliati sulla parte utile.
 
 Formato consigliato: PNG o WebP, larghezza massima circa 1400 px. Prima di salvarli togli dagli screenshot email, indirizzo e dati personali.

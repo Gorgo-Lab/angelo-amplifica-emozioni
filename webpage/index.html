@@ -58,25 +58,26 @@
       <h2>Carica i file della scheda</h2>
       <p>Scarica questo file. <strong>Non aprirlo</strong>: va caricato così com'è, anche se è uno .zip.</p>
       <p><a class="scarica" href="{{FILE_GERBER}}" download>Scarica i file della scheda (Gerber)</a></p>
-      <p>Sulla pagina principale di JLCPCB clicca su <em>Add gerber file</em> e scegli il file che hai appena scaricato.
-        Dopo qualche secondo compare un'immagine della scheda.</p>
-      <img src="img/passo-2-gerber.png" alt="Il pulsante Add gerber file e l'anteprima della scheda">
+      <p>Sulla pagina principale di JLCPCB clicca su <em>Get Instant Quote</em>, poi su <em>Add gerber file</em> e scegli il file che hai appena scaricato.
+        Dopo qualche secondo compaiono i due lati della scheda e la scritta <em>Detected 2 layer board of 70.02x70.26mm</em>.</p>
+      <img src="img/passo-2-gerber.jpg" alt="I due lati della scheda caricati su JLCPCB">
       <label class="spunta"><input type="checkbox" data-passo="2"> Vedo l'immagine della scheda</label>
     </li>
 
     <li class="passo" id="passo-3">
       <h2>Le opzioni della scheda</h2>
-      <p>JLCPCB legge da solo quasi tutti i dati. Controlla solo questi campi e <strong>lascia tutto il resto com'è</strong>.</p>
+      <p>JLCPCB legge da solo dimensioni e strati. <strong>Lascia tutto com'è</strong>: i valori già selezionati vanno bene.
+        Controlla solo questi:</p>
       <table class="campi">
         <thead><tr><th>Campo</th><th>Cosa scegliere</th></tr></thead>
         <tbody>
-          <!-- TODO: confermare i valori con l'ordine in arrivo -->
           <tr><td>PCB Qty</td><td>5 (è il minimo)</td></tr>
           <tr><td>PCB Color</td><td>Green (verde): è il più economico e il più veloce</td></tr>
-          <tr><td>Surface Finish</td><td>da confermare</td></tr>
+          <!-- TODO: decidere se lasciare OSP (il valore proposto da JLCPCB a dicembre 2026) o consigliare LeadFree HASL -->
+          <tr><td>Surface Finish</td><td>lascia quello già selezionato (OSP)</td></tr>
         </tbody>
       </table>
-      <img src="img/passo-3-opzioni.png" alt="Le opzioni della scheda con i campi da controllare evidenziati">
+      <img src="img/passo-3-opzioni.jpg" alt="Le opzioni della scheda">
       <label class="spunta"><input type="checkbox" data-passo="3"> Ho controllato le opzioni</label>
     </li>
 
@@ -86,15 +87,18 @@
       <table class="campi">
         <thead><tr><th>Campo</th><th>Cosa scegliere</th></tr></thead>
         <tbody>
-          <!-- TODO: confermare i valori con l'ordine in arrivo -->
-          <tr><td>PCBA Type</td><td>Economic</td></tr>
-          <tr><td>Assembly Side</td><td>Top Side</td></tr>
-          <tr><td>PCBA Qty</td><td>da confermare (quante schede vuoi montate: 2 o 5)</td></tr>
-          <tr><td>Confirm Parts Placement</td><td>Sì: un tecnico di JLCPCB controlla il montaggio prima di procedere</td></tr>
+          <tr><td>PCBA Type</td><td>Standard: lo seleziona JLCPCB da solo, <em>Economic</em> per questa scheda non è disponibile</td></tr>
+          <tr><td>Assembly Side</td><td>Top Side (già selezionato)</td></tr>
+          <tr><td>PCBA Qty</td><td>5 (già selezionato): quante schede ti arrivano montate. Puoi scendere fino a 2 con <em>Custom Qty</em></td></tr>
+          <tr><td>Confirm Parts Placement</td><td><strong>Yes</strong>: prima del montaggio JLCPCB ti fa vedere come ha posizionato i componenti</td></tr>
         </tbody>
       </table>
-      <p>Poi clicca su <em>Next</em>.</p>
-      <img src="img/passo-4-assembly.png" alt="La sezione PCB Assembly attivata">
+      <p>Quando scegli <em>Yes</em> compare un avviso: dopo l'ordine avrai <strong>72 ore</strong> per confermare il posizionamento,
+        altrimenti JLCPCB procede da solo. Clicca su <em>Confirm</em>: ci torniamo all'ultimo passo.</p>
+      <img src="img/passo-4-avviso-72-ore.jpg" alt="L'avviso Confirm Parts Placement con il pulsante Confirm">
+      <img src="img/passo-4-assembly.jpg" alt="La sezione PCB Assembly attivata, con Confirm Parts Placement su Yes">
+      <p>Clicca su <em>Next</em> nel riquadro a destra. Si apre una pagina con il disegno della scheda: clicca ancora su <em>Next</em>.</p>
+      <img src="img/passo-4-pcb.jpg" alt="La pagina con il disegno della scheda e il pulsante Next">
       <label class="spunta"><input type="checkbox" data-passo="4"> Ho attivato il montaggio e cliccato Next</label>
     </li>
 
@@ -106,33 +110,38 @@
         <a class="scarica" href="{{FILE_CPL}}" download>Scarica le posizioni (CPL)</a>
       </p>
       <p>Carica la BOM in <em>Add BOM File</em> e la CPL in <em>Add CPL File</em>, poi clicca su <em>Process BOM &amp; CPL</em>.</p>
-      <img src="img/passo-5-bom-cpl.png" alt="I due pulsanti per caricare BOM e CPL">
+      <img src="img/passo-5-bom-cpl.jpg" alt="I pulsanti Add BOM File e Add CPL File">
       <label class="spunta"><input type="checkbox" data-passo="5"> Ho caricato i due file</label>
     </li>
 
     <li class="passo" id="passo-6">
       <h2>Controlla i componenti</h2>
-      <p>Compare l'elenco dei componenti: ognuno dovrebbe avere la spunta di selezione.</p>
-      <p>Se un componente è segnato come esaurito (<em>shortfall</em> o in rosso) è normale: capita spesso.
-        <a href="aiuto.html#esaurito">Qui ti diciamo quale codice usare al suo posto</a>.</p>
-      <img src="img/passo-6-componenti.png" alt="L'elenco dei componenti abbinati">
+      <p>Compare l'elenco dei componenti. In alto leggi quanti sono: va bene quando <em>parts detected</em> e <em>Parts confirmed</em>
+        sono lo stesso numero (23) e ogni riga ha la spunta nella colonna <em>Select</em>.</p>
+      <img src="img/passo-6-componenti.jpg" alt="L'elenco dei componenti con 23 componenti confermati">
+      <p>Se in alto compare anche <em>parts Inventory shortage</em>, un componente è esaurito: è normale, capita spesso.
+        <a href="aiuto.html#esaurito">Qui ti diciamo come sostituirlo</a>. Poi clicca su <em>Next</em> in fondo alla pagina.</p>
       <label class="spunta"><input type="checkbox" data-passo="6"> Tutti i componenti sono selezionati</label>
     </li>
 
     <li class="passo" id="passo-7">
       <h2>Guarda l'anteprima</h2>
-      <p>JLCPCB mostra la scheda con i componenti sopra. Confrontala con questa immagine: dovrebbe essere uguale.</p>
-      <img src="img/passo-7-anteprima.png" alt="L'anteprima corretta della scheda con i componenti">
-      <p>Se qualcosa ti sembra diverso non preoccuparti: con <em>Confirm Parts Placement</em> un tecnico controlla prima di montare.
-        <a href="aiuto.html#anteprima">Leggi qui cosa guardare</a>.</p>
+      <p>Nella scheda <em>Component Placements</em> JLCPCB mostra la scheda con i componenti sopra. Confrontala con questa immagine: dovrebbe essere uguale.
+        Il potenziometro azzurro che sporge dal bordo è normale.</p>
+      <img src="img/passo-7-anteprima.jpg" alt="L'anteprima corretta della scheda con i componenti">
+      <p>Se qualcosa ti sembra diverso non preoccuparti: con <em>Confirm Parts Placement</em> potrai ricontrollare prima del montaggio.
+        <a href="aiuto.html#anteprima">Leggi qui cosa guardare</a>. Poi clicca su <em>Next</em>.</p>
       <label class="spunta"><input type="checkbox" data-passo="7"> L'anteprima corrisponde</label>
     </li>
 
     <li class="passo" id="passo-8">
       <h2>Aggiungi al carrello</h2>
-      <!-- TODO: completare con l'ordine in arrivo (descrizione del prodotto richiesta da JLCPCB, riepilogo dei costi) -->
-      <p>Controlla il riepilogo e clicca su <em>Save to cart</em>.</p>
-      <img src="img/passo-8-carrello.png" alt="Il riepilogo dell'ordine e il pulsante Save to cart">
+      <p>Nella scheda <em>Quote &amp; Order</em> trovi il riepilogo dei costi. A dicembre 2026, per 5 schede montate, erano circa
+        <strong>100 $ più la spedizione</strong>: la parte più grande sono le spese fisse di montaggio, non i componenti.</p>
+      <!-- TODO: decidere quale Product Description consigliare (serve per la dogana) -->
+      <p>In <em>Product Description</em> scegli una categoria (serve per la dogana): <strong>da definire</strong>.
+        Poi clicca su <em>Save to cart</em>.</p>
+      <img src="img/passo-8-riepilogo.jpg" alt="Il riepilogo dei costi, il campo Product Description e il pulsante Save to cart">
       <label class="spunta"><input type="checkbox" data-passo="8"> L'ordine è nel carrello</label>
     </li>
 
@@ -148,6 +157,9 @@
       <h2>Aspetta la scheda</h2>
       <p>Fatto! JLCPCB ti scriverà via email a ogni fase. Se ti fa una domanda sul montaggio, rispondi:
         se non sai cosa dire, inoltracela e ti aiutiamo.</p>
+      <p><strong>Ricorda le 72 ore:</strong> qualche ora dopo l'ordine, nel tuo account JLCPCB (<em>Order History</em>), ti chiederanno
+        di confermare il posizionamento dei componenti. Controlla come al <a href="#passo-7">passo 7</a> e conferma.
+        Se hai un dubbio mandaci uno screenshot.</p>
       <p>Quando arriva la scheda, raccontaci com'è andata: ci aiuta a migliorare questa guida.</p>
       <label class="spunta"><input type="checkbox" data-passo="10"> Ordine fatto!</label>
     </li>
