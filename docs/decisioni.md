@@ -62,4 +62,7 @@ Per questo si usano solo codici LCSC verificati sulla pagina del componente.
   Tecnologia: HTML scritto a mano e un po' di CSS e JS. Scartati VitePress e Astro (una toolchain Node da mantenere per una o due pagine).
   Scartato `docs/guida/` (mescolerebbe documenti interni e pubblici). `webpage/` è l'unica cartella di primo livello in più rispetto a `upstream/` e `local/`,
   ammessa perché contiene il sorgente del sito e non file di release.
+  `scripts/site.py` costruisce il sito: prende i file con `git show <tag>`, quindi mai dalla cartella di lavoro. Finché non c'è nessun tag `v*-lab.*`
+  usa HEAD e mostra un avviso "Anteprima, non usarli per un ordine". Le alternative sono inserite nella pagina come JSON, così funziona anche senza server.
+  Gli screenshot mancanti diventano un riquadro con il nome del file atteso: per aggiungerli basta salvare il file in `webpage/img/`.
 - **La scatola con il tag è un'opera derivata:** va distribuita in CC BY-SA 4.0 con attribuzione all'autore.

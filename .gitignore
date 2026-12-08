@@ -4,3 +4,6 @@
 # file temporanei e di sistema
 /tmp/
 .DS_Store
+
+# sito generato da scripts/site.py
+/_site/

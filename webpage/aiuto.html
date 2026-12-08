@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Se qualcosa va storto — ANGELO, Gorgo Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+{{AVVISO_ANTEPRIMA}}
+<header>
+  <p><a href="index.html">← Torna alla guida</a></p>
+  <h1>Se qualcosa va storto</h1>
+  <p class="sottotitolo">Niente panico: sono intoppi che capitano a tutti. Qui trovi cosa fare.</p>
+</header>
+
+<main>
+  <section id="esaurito">
+    <h2>Un componente è esaurito</h2>
+    <p>JLCPCB ha un magazzino che cambia ogni giorno, quindi capita che un componente manchi.
+      Per quasi tutti conosciamo un'alternativa equivalente.</p>
+    <p><label for="cerca">Scrivi il nome del componente (per esempio <code>C7</code>)
+      oppure il codice che risulta esaurito (per esempio <code>C77063</code>):</label></p>
+    <p><input type="search" id="cerca" autocomplete="off" spellcheck="false" placeholder="C7 oppure C77063"></p>
+    <div id="risultato" aria-live="polite"></div>
+    <p>Per sostituirlo, nella riga del componente esaurito clicca sulla ricerca, scrivi il nuovo codice e selezionalo.
+      Non serve ricaricare la BOM.</p>
+    <img src="img/aiuto-sostituisci.png" alt="Come cercare e selezionare un codice alternativo nella riga del componente">
+    <!-- TODO: verificare con l'ordine in arrivo i nomi esatti dei pulsanti nella schermata di abbinamento -->
+  </section>
+
+  <section id="anteprima">
+    <h2>L'anteprima sembra diversa</h2>
+    <p>Nell'anteprima i componenti a volte appaiono ruotati. Quelli che contano sono i due chip neri a otto piedini (U1 e U2):
+      il <strong>puntino</strong> sul chip deve stare dalla stessa parte del segno disegnato sulla scheda.</p>
+    <img src="img/aiuto-anteprima.png" alt="Il puntino del pin 1 sui chip U1 e U2">
+    <p>Se hai attivato <em>Confirm Parts Placement</em> un tecnico di JLCPCB controlla comunque prima del montaggio.
+      Se hai un dubbio, fai uno screenshot e mandacelo.</p>
+  </section>
+
+  <section id="contatti">
+    <h2>Scrivici</h2>
+    <p>Se un componente non ha alternative, se l'alternativa è esaurita anche lei, o se qualcosa non torna:
+      scrivici e troviamo una soluzione insieme.</p>
+    <!-- TODO: contatto del Gorgo Lab -->
+    <p><strong>[contatto del Gorgo Lab da definire]</strong></p>
+  </section>
+</main>
+
+<footer>
+  <p>File per l'ordine: release <strong>{{VERSIONE}}</strong> del {{DATA}}.</p>
+  <p><strong>ANGELO</strong> è un progetto di Luciano Fumagalli, open source hardware certificato OSHWA (UID IT000017),
+    rilasciato con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.
+    I file originali sono sul <a href="https://angelo-amplifica-emozioni.jimdosite.com/">sito ufficiale</a>.
+    I file BOM e CPL sono stati adattati dal <a href="https://gorgolab.it/">Gorgo Lab</a> e sono distribuiti con la stessa licenza.</p>
+  <p>ANGELO non è un dispositivo medico. Non siamo affiliati a JLCPCB: i marchi citati appartengono ai rispettivi proprietari.</p>
+</footer>
+
+<script id="alternative" type="application/json">{{ALTERNATIVE_JSON}}</script>
+<script src="app.js"></script>
+</body>
+</html>

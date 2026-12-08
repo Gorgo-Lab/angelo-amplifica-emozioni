@@ -7,7 +7,13 @@ Appunti sparsi. Si cancella man mano che si risolve.
 - U1 (C6961): rotazione non verificabile perché l'anteprima JLCPCB non ha il modello 3D. Al primo ordine attivare "Confirm Parts Placement" e controllare il pin 1 (in alto a sinistra, lato tacca)
 - `check.py --strict`: gli avvisi (codici non verificati) diventano errori, da usare prima della release
 - `local/stl/`: scatola con il tag Gorgo Lab, con attribuzione all'autore (tenere anche il sorgente del modello)
-- `webpage/`: guida all'ordine con screenshot (GitHub Pages, angelo.gorgolab.it). Vedi decisioni.md
+- `webpage/`: scheletro fatto. Da completare con l'ordine in arrivo (cercare `TODO` negli .html):
+  - screenshot in `webpage/img/` (elenco dei nomi in `webpage/README.md`)
+  - valori dei campi PCB e PCBA (finitura, quantità montate), descrizione prodotto, spedizione, IVA/dogana, costo indicativo
+  - nomi esatti dei pulsanti per sostituire un componente nella schermata di abbinamento
+  - contatto del Gorgo Lab in `aiuto.html`
+- GitHub: Settings → Pages → Source "GitHub Actions", dominio angelo.gorgolab.it, Enforce HTTPS, dominio verificato a livello di organizzazione
+- workflow di release: sul tag `v*-lab.*` eseguire `check.py --strict` e creare la Release con BOM, CPL e Gerber (oggi il tag ripubblica solo il sito)
 - il manuale ufficiale è un .pub (Publisher): cercare un PDF sul sito, altrimenti rimandare al sito
 
 ## Passivi Extended → Basic

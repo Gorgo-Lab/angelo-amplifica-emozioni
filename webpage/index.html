@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordina la tua scheda ANGELO — Gorgo Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+{{AVVISO_ANTEPRIMA}}
+<header>
+  <h1>Ordina la tua scheda ANGELO</h1>
+  <p class="sottotitolo">Una guida passo passo per ordinare su JLCPCB la scheda già montata.</p>
+</header>
+
+<main>
+  <section class="intro">
+    <p>Ti accompagniamo passo per passo. Non serve essere esperti di elettronica: i file da caricare
+      li abbiamo preparati noi, e a ogni passo ti diciamo cosa scegliere e cosa lasciare com'è.</p>
+    <ul class="rassicurazioni">
+      <li>Ci vogliono circa <strong>20–30 minuti</strong>.</li>
+      <li>Puoi fermarti quando vuoi: <strong>le spunte restano salvate in questo browser</strong>, e quando torni riprendi da dove eri rimasto.</li>
+      <li>Fino al pagamento non spendi niente, e puoi sempre tornare indietro.</li>
+      <li>Hai un dubbio? <a href="aiuto.html">Guarda la pagina di aiuto</a> oppure scrivici.</li>
+    </ul>
+    <p class="riferimenti">
+      Cos'è ANGELO: <a href="https://angelo-amplifica-emozioni.jimdosite.com/">sito ufficiale del progetto</a> ·
+      <a href="https://gorgolab.it/">Gorgo Lab</a> ·
+      <a href="https://github.com/Gorgo-Lab/angelo-amplifica-emozioni">file sorgenti</a>
+    </p>
+  </section>
+
+  <div class="progresso" aria-live="polite">
+    <progress id="barra" max="1" value="0"></progress>
+    <span id="conteggio"></span>
+  </div>
+
+  <ol class="passi">
+    <li class="passo" id="passo-1">
+      <h2>Crea un account su JLCPCB</h2>
+      <p>JLCPCB è l'azienda che fabbrica e monta la scheda. Vai su
+        <a href="https://jlcpcb.com/" target="_blank" rel="noopener">jlcpcb.com</a> e registrati con la tua email.</p>
+      <img src="img/passo-1-account.png" alt="La pagina di registrazione di JLCPCB">
+      <label class="spunta"><input type="checkbox" data-passo="1"> Ho creato l'account e ho fatto l'accesso</label>
+    </li>
+
+    <li class="passo" id="passo-2">
+      <h2>Carica i file della scheda</h2>
+      <p>Scarica questo file. <strong>Non aprirlo</strong>: va caricato così com'è, anche se è uno .zip.</p>
+      <p><a class="scarica" href="{{FILE_GERBER}}" download>Scarica i file della scheda (Gerber)</a></p>
+      <p>Sulla pagina principale di JLCPCB clicca su <em>Add gerber file</em> e scegli il file che hai appena scaricato.
+        Dopo qualche secondo compare un'immagine della scheda.</p>
+      <img src="img/passo-2-gerber.png" alt="Il pulsante Add gerber file e l'anteprima della scheda">
+      <label class="spunta"><input type="checkbox" data-passo="2"> Vedo l'immagine della scheda</label>
+    </li>
+
+    <li class="passo" id="passo-3">
+      <h2>Le opzioni della scheda</h2>
+      <p>JLCPCB legge da solo quasi tutti i dati. Controlla solo questi campi e <strong>lascia tutto il resto com'è</strong>.</p>
+      <table class="campi">
+        <thead><tr><th>Campo</th><th>Cosa scegliere</th></tr></thead>
+        <tbody>
+          <!-- TODO: confermare i valori con l'ordine in arrivo -->
+          <tr><td>PCB Qty</td><td>5 (è il minimo)</td></tr>
+          <tr><td>PCB Color</td><td>Green (verde): è il più economico e il più veloce</td></tr>
+          <tr><td>Surface Finish</td><td>da confermare</td></tr>
+        </tbody>
+      </table>
+      <img src="img/passo-3-opzioni.png" alt="Le opzioni della scheda con i campi da controllare evidenziati">
+      <label class="spunta"><input type="checkbox" data-passo="3"> Ho controllato le opzioni</label>
+    </li>
+
+    <li class="passo" id="passo-4">
+      <h2>Chiedi il montaggio dei componenti</h2>
+      <p>Più in basso trovi <em>PCB Assembly</em>: attivalo. Così la scheda ti arriva con i componenti già saldati.</p>
+      <table class="campi">
+        <thead><tr><th>Campo</th><th>Cosa scegliere</th></tr></thead>
+        <tbody>
+          <!-- TODO: confermare i valori con l'ordine in arrivo -->
+          <tr><td>PCBA Type</td><td>Economic</td></tr>
+          <tr><td>Assembly Side</td><td>Top Side</td></tr>
+          <tr><td>PCBA Qty</td><td>da confermare (quante schede vuoi montate: 2 o 5)</td></tr>
+          <tr><td>Confirm Parts Placement</td><td>Sì: un tecnico di JLCPCB controlla il montaggio prima di procedere</td></tr>
+        </tbody>
+      </table>
+      <p>Poi clicca su <em>Next</em>.</p>
+      <img src="img/passo-4-assembly.png" alt="La sezione PCB Assembly attivata">
+      <label class="spunta"><input type="checkbox" data-passo="4"> Ho attivato il montaggio e cliccato Next</label>
+    </li>
+
+    <li class="passo" id="passo-5">
+      <h2>Carica l'elenco dei componenti e le posizioni</h2>
+      <p>Servono due file: l'elenco dei componenti (BOM) e la loro posizione sulla scheda (CPL). Scaricali e caricali, senza aprirli.</p>
+      <p>
+        <a class="scarica" href="{{FILE_BOM}}" download>Scarica l'elenco dei componenti (BOM)</a>
+        <a class="scarica" href="{{FILE_CPL}}" download>Scarica le posizioni (CPL)</a>
+      </p>
+      <p>Carica la BOM in <em>Add BOM File</em> e la CPL in <em>Add CPL File</em>, poi clicca su <em>Process BOM &amp; CPL</em>.</p>
+      <img src="img/passo-5-bom-cpl.png" alt="I due pulsanti per caricare BOM e CPL">
+      <label class="spunta"><input type="checkbox" data-passo="5"> Ho caricato i due file</label>
+    </li>
+
+    <li class="passo" id="passo-6">
+      <h2>Controlla i componenti</h2>
+      <p>Compare l'elenco dei componenti: ognuno dovrebbe avere la spunta di selezione.</p>
+      <p>Se un componente è segnato come esaurito (<em>shortfall</em> o in rosso) è normale: capita spesso.
+        <a href="aiuto.html#esaurito">Qui ti diciamo quale codice usare al suo posto</a>.</p>
+      <img src="img/passo-6-componenti.png" alt="L'elenco dei componenti abbinati">
+      <label class="spunta"><input type="checkbox" data-passo="6"> Tutti i componenti sono selezionati</label>
+    </li>
+
+    <li class="passo" id="passo-7">
+      <h2>Guarda l'anteprima</h2>
+      <p>JLCPCB mostra la scheda con i componenti sopra. Confrontala con questa immagine: dovrebbe essere uguale.</p>
+      <img src="img/passo-7-anteprima.png" alt="L'anteprima corretta della scheda con i componenti">
+      <p>Se qualcosa ti sembra diverso non preoccuparti: con <em>Confirm Parts Placement</em> un tecnico controlla prima di montare.
+        <a href="aiuto.html#anteprima">Leggi qui cosa guardare</a>.</p>
+      <label class="spunta"><input type="checkbox" data-passo="7"> L'anteprima corrisponde</label>
+    </li>
+
+    <li class="passo" id="passo-8">
+      <h2>Aggiungi al carrello</h2>
+      <!-- TODO: completare con l'ordine in arrivo (descrizione del prodotto richiesta da JLCPCB, riepilogo dei costi) -->
+      <p>Controlla il riepilogo e clicca su <em>Save to cart</em>.</p>
+      <img src="img/passo-8-carrello.png" alt="Il riepilogo dell'ordine e il pulsante Save to cart">
+      <label class="spunta"><input type="checkbox" data-passo="8"> L'ordine è nel carrello</label>
+    </li>
+
+    <li class="passo" id="passo-9">
+      <h2>Spedizione e pagamento</h2>
+      <!-- TODO: completare con l'ordine in arrivo (metodo di spedizione, IVA e dogana per l'Italia, costo indicativo) -->
+      <p>Inserisci l'indirizzo, scegli la spedizione e paga.</p>
+      <img src="img/passo-9-pagamento.png" alt="La pagina di spedizione e pagamento">
+      <label class="spunta"><input type="checkbox" data-passo="9"> Ho pagato</label>
+    </li>
+
+    <li class="passo" id="passo-10">
+      <h2>Aspetta la scheda</h2>
+      <p>Fatto! JLCPCB ti scriverà via email a ogni fase. Se ti fa una domanda sul montaggio, rispondi:
+        se non sai cosa dire, inoltracela e ti aiutiamo.</p>
+      <p>Quando arriva la scheda, raccontaci com'è andata: ci aiuta a migliorare questa guida.</p>
+      <label class="spunta"><input type="checkbox" data-passo="10"> Ordine fatto!</label>
+    </li>
+  </ol>
+
+  <p class="azzera"><button type="button" id="azzera">Ricomincia da capo</button></p>
+</main>
+
+<footer>
+  <p>File per l'ordine: release <strong>{{VERSIONE}}</strong> del {{DATA}}.</p>
+  <p><strong>ANGELO</strong> è un progetto di Luciano Fumagalli, open source hardware certificato OSHWA (UID IT000017),
+    rilasciato con licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.
+    I file originali sono sul <a href="https://angelo-amplifica-emozioni.jimdosite.com/">sito ufficiale</a>.
+    I file BOM e CPL sono stati adattati dal <a href="https://gorgolab.it/">Gorgo Lab</a> e sono distribuiti con la stessa licenza.</p>
+  <p>ANGELO non è un dispositivo medico. Non siamo affiliati a JLCPCB: i marchi citati appartengono ai rispettivi proprietari.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

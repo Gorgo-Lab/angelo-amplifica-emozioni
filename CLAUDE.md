@@ -49,7 +49,7 @@ e riverifica BOM e STL guardando il diff dell'import.
 8. Prima di decisioni non reversibili o architetturali, chiedi all'utente.
 
 ## Convenzioni dei commit
-Messaggi in italiano, formato `tipo(ambito): sintesi`, con ambito `upstream`, `bom`, `cpl`, `stl`, `orders`, `docs` o `scripts`.
+Messaggi in italiano, formato `tipo(ambito): sintesi`, con ambito `upstream`, `bom`, `cpl`, `stl`, `orders`, `docs`, `scripts` o `webpage`.
 Nel corpo scrivi problema, causa e soluzione. Esempio:
 ```
 fix(bom): J1,J2 duplicati nel designator

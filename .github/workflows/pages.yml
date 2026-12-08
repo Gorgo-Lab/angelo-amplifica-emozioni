@@ -1,0 +1,48 @@
+# pubblica la guida all'ordine (webpage/) su GitHub Pages.
+# i file da scaricare vengono sempre dall'ultimo tag v*-lab.*, non da main: vedi scripts/site.py.
+name: Guida all'ordine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "webpage/**"
+      - "scripts/site.py"
+      - ".github/workflows/pages.yml"
+    tags: ["v*-lab.*"]  # per i tag i filtri sui percorsi non valgono: ogni release ripubblica
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # servono tutti i tag per trovare l'ultima release
+      - name: Controlli
+        run: python3 scripts/check.py
+      - name: Costruisci il sito
+        run: python3 scripts/site.py --out _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
